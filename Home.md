@@ -45,7 +45,7 @@ May be it is better to change file name (optional)
     mv hcc1395_tumor_rep3_r1.fastq.gz TR3_r1.fastq.gz
     mv hcc1395_tumor_rep3_r2.fastq.gz TR3_r2.fastq.gz
 
-If you have large number of file
+It can be difficult when you have to process large number of files.
 
     #!/bin/bash
     for f in *.fastq.gz
@@ -53,20 +53,18 @@ If you have large number of file
     mv ${f} ${file} ;
     done;
 
-
-
-
-
-
 ### 2. Quality Assessment and control (Optional exercise: not needed)
 
-Try to run FastQC on your fastq files:
+Run FastQC on your fastq files before and after trimming:
 fastqc *.fastq.gz
 
-Optional exercise: Compare the FastQC reports for fastq files before and after trimming. All fastqc reports can be generated on the commandline.
 
-cd $RNA_DATA_TRIM_DIR
-fastqc *.fastq.gz
+### 3. De novo assembly (Optional exercise: not needed, transcriptiome assembly is available in folder)
+Make a transcriptome assembly through extracted illumina reads
 
+	Trinity --seqType fq --leftTrinity --seqType fq \
+	--left NR1_r1.fastq.gz,NR2_r1.fastq.gz,NR3_r1.fastq.gz,TR1_r1.fastq.gz,TR2_r1.fastq.gz,TR3_r1.fastq.gz \
+	--right NR1_r2.fastq.gz,NR2_r2.fastq.gz,NR3_r2.fastq.gz,TR1_r2.fastq.gz,TR2_r2.fastq.gz,TR3_r2.fastq.gz \
+	--CPU 16 --max_memory 100G --full_cleanup
 
 
