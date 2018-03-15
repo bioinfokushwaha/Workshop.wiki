@@ -154,12 +154,10 @@ Trinity script support two type normalization i.e. TMM|UpperQuartile. Now we can
 	--gene_trans_map Trinity.fasta.gene_trans_map
 
 
-Output: Script generate two files
+Output: Script generate two output files
 ````
 Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
-Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix 
 ````
-
 
 | Gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
 | ---  | ---  | ---  | ---  | ---  | ---  | --- |
@@ -172,4 +170,20 @@ Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix
 | TRINITY_DN10006_c0_g1  | 5.80  | 1.94  | 0.00  | 0.00  | 1.96  | 0.00 |
 | TRINITY_DN10007_c0_g1  | 9.13  | 2.30  | 11.30  | 9.24  | 2.30  | 5.52 |
 | TRINITY_DN10008_c0_g1  | 11.89  | 0.00  | 0.00  | 11.29  | 0.00  | 0.00 |
+
+````
+Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix 
+````
+
+| Gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
+| ---  | ---  | ---  | ---  | ---  | ---  | --- |
+| TRINITY_DN0_c0_g1  | 56.802  | 14.335  | 47.686  | 0.000  | 26.010  | 29.102 |
+| TRINITY_DN10000_c0_g1  | 40.810  | 20.572  | 0.000  | 19.088  | 0.000  | 0.000 |
+| TRINITY_DN10001_c0_g1  | 0.000  | 0.000  | 0.000  | 125.251  | 48.497  | 54.157 |
+| TRINITY_DN10003_c0_g1  | 0.000  | 0.000  | 0.000  | 0.000  | 290.340  | 0.000 |
+| TRINITY_DN10004_c0_g1  | 0.000  | 30.960  | 0.000  | 9.717  | 18.849  | 0.000 |
+| TRINITY_DN10005_c0_g1  | 18.859  | 38.035  | 0.000  | 0.000  | 17.130  | 38.296 |
+| TRINITY_DN10006_c0_g1  | 26.482  | 8.916  | 0.000  | 0.000  | 8.167  | 0.000 |
+| TRINITY_DN10007_c0_g1  | 41.719  | 10.531  | 46.751  | 39.679  | 9.624  | 21.532 |
+| TRINITY_DN10008_c0_g1  | 54.342  | 0.000  | 0.000  | 48.488  | 0.000  | 0.000 |
 
