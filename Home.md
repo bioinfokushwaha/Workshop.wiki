@@ -21,10 +21,21 @@ Pair end Illumina data for RNAseq can be obtain from here
 ### 1. Download of RNAseq data
 Download the input data to your tutorial working directory by using following unix commands
 
-`$ mkdir $HOME/RNAseq && cd $HOME/RNASeq `
-`$ wget http://genomedata.org/rnaseq-tutorial/practical.tar`
+
+    $ mkdir $HOME/RNAseq && cd $HOME/RNASeq && mkdir Data && cd Data
+    $ wget http://genomedata.org/rnaseq-tutorial/practical.tar
+
+Unpack the downloaded data. You will have 6 sets (12 files) of paired end fastq files in fastq format.
+
+     $ tar -xvf HBR_UHR_ERCC_ds_5pc.tar
+     $ ls
 
 
- 
+### 2. Quality Assessment and control
+Optional exercise: Compare the FastQC reports for fastq files before and after trimming. All fastqc reports can be generated on the commandline.
+
+cd $RNA_DATA_TRIM_DIR
+fastqc *.fastq.gz
+
 
 
