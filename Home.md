@@ -14,7 +14,7 @@ Trinity latest version can be found [here](https://github.com/trinityrnaseq/trin
 This tutorial uses a small part of original dataset. So, someone have the opportunity to complete an assembly without using whole dataset. But, already de novo assembly have been generated for exercise. 
 
 ### Availability the data
-Pair end Illumina data for RNAseq can be obtain from here
+Pair end Illumina data for practical can be obtain from here
 [Download](http://genomedata.org/rnaseq-tutorial/practical.tar)
 (CB:rnaseq-tutorial)
 
@@ -30,7 +30,7 @@ Unpack the downloaded data. You will have 6 sets (12 files) of paired end fastq 
      $ tar -xvf practical.tar
      $ ls
 
-May be it is better to change file name (optional) 
+May be it is better to change file name for convenience (optional) 
 
     mv hcc1395_normal_rep1_r1.fastq.gz NR1_r1.fastq.gz
     mv hcc1395_normal_rep1_r2.fastq.gz NR1_r2.fastq.gz
@@ -45,7 +45,7 @@ May be it is better to change file name (optional)
     mv hcc1395_tumor_rep3_r1.fastq.gz TR3_r1.fastq.gz
     mv hcc1395_tumor_rep3_r2.fastq.gz TR3_r2.fastq.gz
 
-It can be difficult when you have to process large number of files.
+It can be difficult when you have large number of files for processing.
 
     #!/bin/bash
     for f in *.fastq.gz
@@ -88,7 +88,7 @@ prepare a tab-delimited text file indicating biological replicate and file relat
 |Tumor|Trep2|TR2_r1.fastq.gz|TR2_r2.fastq.gz|
 |Tumor|Trep3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
 
-### 4.2 In order to perform mapping, we need to prepare reference for alignment and read count
+### 4.2 Prepare reference for alignment and read count
 
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta \
 	--est_method RSEM --aln_method bowtie2 --trinity_mode --prep_reference
@@ -124,16 +124,18 @@ RSEM output: RSEM generates two output files containing the abundance estimation
 
 
 To facilitate running of multiple library, its good to make a script
-
+  
+```     #!/bin/bash
 	for f in *_r1.fastq; 
 	do file=${f%_*}; echo $file; 
 	tail1=_r1.fastq; tail2=_r2.fastq; 
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts Trinity.fasta --est_method RSEM --aln_method bowtie2 \
 	--samples_file samples.txt --left $file$tail1 --right $file$tail2 --thread 8; done;
+```
 
-Now we can get the rest of the files from the pre-computed example data
+Mapping of all fastq files will take time. But, we can get the rest of the files from the pre-computed example data
      
-       cp ~/share/Day07/RSEM/* .
+       cp ~/share/Day07/RSEM/*
 
 Before moving further, we will change name of gene count files
 ```
