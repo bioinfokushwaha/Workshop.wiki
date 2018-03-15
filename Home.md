@@ -27,11 +27,42 @@ Download the input data to your tutorial working directory by using following un
 
 Unpack the downloaded data. You will have 6 sets (12 files) of paired end fastq files in fastq format.
 
-     $ tar -xvf HBR_UHR_ERCC_ds_5pc.tar
+     $ tar -xvf practical.tar
      $ ls
 
+May be it is better to change file name (optional) 
 
-### 2. Quality Assessment and control
+    mv hcc1395_normal_rep1_r1.fastq.gz NR1_r1.fastq.gz
+    mv hcc1395_normal_rep1_r2.fastq.gz NR1_r2.fastq.gz
+    mv hcc1395_normal_rep2_r1.fastq.gz NR2_r1.fastq.gz
+    mv hcc1395_normal_rep2_r2.fastq.gz NR2_r2.fastq.gz
+    mv hcc1395_normal_rep3_r1.fastq.gz NR3_r1.fastq.gz
+    mv hcc1395_normal_rep3_r2.fastq.gz NR3_r2.fastq.gz
+    mv hcc1395_tumor_rep1_r1.fastq.gz TR1_r1.fastq.gz
+    mv hcc1395_tumor_rep1_r2.fastq.gz TR1_r2.fastq.gz
+    mv hcc1395_tumor_rep2_r1.fastq.gz TR2_r1.fastq.gz
+    mv hcc1395_tumor_rep2_r2.fastq.gz TR2_r2.fastq.gz
+    mv hcc1395_tumor_rep3_r1.fastq.gz TR3_r1.fastq.gz
+    mv hcc1395_tumor_rep3_r2.fastq.gz TR3_r2.fastq.gz
+
+If you have large number of file
+
+    #!/bin/bash
+    for f in *.fastq.gz
+    do  file=`echo ${f}|sed 's/hcc1395_//;s/normal_/N/;s/rep/R/;s/tumor_/T/'|tr "\n" " "`;
+    mv ${f} ${file} ;
+    done;
+
+
+
+
+
+
+### 2. Quality Assessment and control (Optional exercise: not needed)
+
+Try to run FastQC on your fastq files:
+fastqc *.fastq.gz
+
 Optional exercise: Compare the FastQC reports for fastq files before and after trimming. All fastqc reports can be generated on the commandline.
 
 cd $RNA_DATA_TRIM_DIR
