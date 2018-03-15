@@ -188,3 +188,35 @@ Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix
 
 
 
+## Differential Gene Expression Analysis
+Differentially expressed transcripts or genes will be identified through running run_DE_analysis.pl script of Trinity pipeline. Script will perform pairwise comparisons among samples. We will use gene/transcripts.counts.matrix file to analyze transcripts.
+
+
+```
+Input: 
+--method: DESeq2/edgeR
+--matrix: Raw count matrix
+--samples_file: Name of sample files
+
+$TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl --method DESeq2 --matrix RSEM.isoform.counts.matrix --samples_file samples.txt 
+
+
+```
+
+OutPut 
+The output DE analysis can be found in the output directory you specified (Default directory name is used method name). File with extension .DE_results contains log fold change and statistical significance of Transcripts
+
+```
+cd Folder_name
+ls 
+RSEM.gene.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results.MA_n_Volcano.pdf
+RSEM.gene.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results    
+```
+Next step in analyzing differential expression is to extract most differentially expressed transcripts with significant FDR and fold-changes parameters and to cluster the transcripts according to their patterns of differential expression across the samples. 
+
+```
+$TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../RSEM.isoform.TMM.EXPR.matrix --samples ../samples.txt 
+```
+
+
+
