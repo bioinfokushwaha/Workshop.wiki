@@ -73,9 +73,9 @@ Make a transcriptome assembly through extracted illumina reads
 For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon). Good thing is that Trinity  comes with a script to facilitate running your choice tools to quantify transcript abundance.
 
 ### 4.1 Copy Trinity assembly and gene-transcript mapping file from Trinity_data folder
-     cp ~/Trinity_data/Trinity.fasta.gene_trans_map ./
-     cp ~/Trinity_data/Trinity.fasta.gene_trans_map ./
-     cp ~/Trinity_data/sample.txt ./
+     cp ~/share/Day07/Trinity.fasta.gene_trans_map ./
+     cp ~/share/Day07/Trinity.fasta ./
+  
 
 prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples.txt
 	Normal	Nrep1	NR1_r1.fastq.gz	NR1_r2.fastq.gz
@@ -104,4 +104,7 @@ To facilitate running of multiple library, its good to make a script
 	do file=${f%_*}; echo $file; 
 	tail1=_r1.fastq; tail2=_r2.fastq; 
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts Trinity.fasta --est_method RSEM --aln_method bowtie2 \
-	--samples_file samples.txt --left $file$tail1 --right $file$tail2 --thread 4; done;
+	--samples_file samples.txt --left $file$tail1 --right $file$tail2 --thread 8; done;
+
+Now we can get the rest of the files from the pre-calculated example data:
+   cp ~/share/Day07/RSEM/* .
