@@ -68,20 +68,30 @@ Make a transcriptome assembly through extracted illumina reads
 	--right NR1_r2.fastq.gz,NR2_r2.fastq.gz,NR3_r2.fastq.gz,TR1_r2.fastq.gz,TR2_r2.fastq.gz,TR3_r2.fastq.gz \
 	--CPU 16 --max_memory 100G --full_cleanup
 
-### 4. Transcript abundance estimation
+##4. Transcript abundance estimation
 For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon). Good thing is that Trinity  comes with a script to facilitate running your choice tools to quantify transcript abundance.
 
-Copy Trinity assembly and gene-transcript mapping file from Trinity_data folder
+### 4.1 Copy Trinity assembly and gene-transcript mapping file from Trinity_data folder
      cp ~/Trinity_data/Trinity.fasta.gene_trans_map ./
      cp ~/Trinity_data/Trinity.fasta.gene_trans_map ./
      cp ~/Trinity_data/sample.txt ./
 
-In order to perform mapping, we need to prepare reference
+prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples.txt
+	Normal	Nrep1	NR1_r1.fastq.gz	NR1_r2.fastq.gz
+	Normal	Nrep2	NR2_r1.fastq.gz	NR2_r2.fastq.gz
+	Normal	Nrep3	NR3_r1.fastq.gz	NR3_r2.fastq.gz
+	Tumor	Trep1	TR1_r1.fastq.gz	TR1_r2.fastq.gz
+	Tumor	Trep2	TR2_r1.fastq.gz	TR2_r2.fastq.gz
+	Tumor	Trep3	TR3_r1.fastq.gz	TR3_r2.fastq.gz
+
+### 4.2 In order to perform mapping, we need to prepare reference for alignment and read count
 
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta \
 	--est_method RSEM --aln_method bowtie2 --trinity_mode --prep_reference
 
-Run read mapping and abundance estimation
+
+
+### 4.3 Run read mapping and abundance estimation
 
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq 
         --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz --thread 10\
