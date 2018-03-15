@@ -98,9 +98,7 @@ prepare a tab-delimited text file indicating biological replicate and file relat
         --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz --thread 10\
 	    --est_method RSEM --aln_method bowtie2 --samples_file samples.txt
 
-RSEM output
-
-RSEM generates two output files containing the abundance estimation information:
+RSEM output: RSEM generates two output files containing the abundance estimation information
 
     RSEM.genes.results : EM read counts on a per-Trinity-gene, 'gene' used loosely here.
     RSEM.isoforms.results : EM read counts per Trinity transcript 
@@ -155,4 +153,23 @@ Trinity script support two type normalization i.e. TMM|UpperQuartile. Now we can
 	Nrep1.genes.results Nrep2.genes.results Nrep3.genes.results Trep1.genes.results Trep2.genes.results Trep3.genes.results \
 	--gene_trans_map Trinity.fasta.gene_trans_map
 
+
+Output: Script generate two files
+````
+Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
+Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix 
+````
+
+
+| Gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
+| ---  | ---  | ---  | ---  | ---  | ---  | --- |
+| TRINITY_DN0_c0_g1  | 12.43  | 3.13  | 11.53  | 0.00  | 6.23  | 7.46 |
+| TRINITY_DN10000_c0_g1  | 8.93  | 4.49  | 0.00  | 4.45  | 0.00  | 0.00 |
+| TRINITY_DN10001_c0_g1  | 0.00  | 0.00  | 0.00  | 29.17  | 11.61  | 13.88 |
+| TRINITY_DN10003_c0_g1  | 0.00  | 0.00  | 0.00  | 0.00  | 69.53  | 0.00 |
+| TRINITY_DN10004_c0_g1  | 0.00  | 6.75  | 0.00  | 2.26  | 4.51  | 0.00 |
+| TRINITY_DN10005_c0_g1  | 4.13  | 8.30  | 0.00  | 0.00  | 4.10  | 9.81 |
+| TRINITY_DN10006_c0_g1  | 5.80  | 1.94  | 0.00  | 0.00  | 1.96  | 0.00 |
+| TRINITY_DN10007_c0_g1  | 9.13  | 2.30  | 11.30  | 9.24  | 2.30  | 5.52 |
+| TRINITY_DN10008_c0_g1  | 11.89  | 0.00  | 0.00  | 11.29  | 0.00  | 0.00 |
 
