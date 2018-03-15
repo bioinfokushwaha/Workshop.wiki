@@ -125,7 +125,8 @@ RSEM output: RSEM generates two output files containing the abundance estimation
 
 To facilitate running of multiple library, its good to make a script
   
-```     #!/bin/bash
+```     
+        #!/bin/bash
 	for f in *_r1.fastq; 
 	do file=${f%_*}; echo $file; 
 	tail1=_r1.fastq; tail2=_r2.fastq; 
@@ -141,13 +142,15 @@ Before moving further, we will change name of gene count files
 ```
 	for f in *rep*/*.genes.results ; do  DIR=$(dirname $f); echo $DIR; tail=.genes.results; cp $f $DIR$tail;  done;
 ```
+Similarly, you can do it for isoforms count files
+
 ### 4.4 Gene and transcript expression matrices of samples
-We will make combine gene and transcript count for samples and perform normalization through Trinity toolkit script abundance_estimates_to_matrix.pl. First we list gene/isofrom files through unix command
+We will make combine gene and transcript count for samples and perform normalization through Trinity toolkit script abundance_estimates_to_matrix.pl. First we list genes/isofroms files through unix command
 ```
     ls |grep "genes"|tr "\n" " "
 ```
 
-Trinity script support two type normalization i.e. TMM|UpperQuartile. Now we can execute script to generate raw count and normalized matrix 
+Trinity script support two type normalization i.e. TMM and UpperQuartile. Now we can execute script to generate raw count and normalized matrix bu using either of method.
 
 ```
 $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM Nrep1.genes.results Nrep2.genes.results Nrep3.genes.results Trep1.genes.results Trep2.genes.results Trep3.genes.results --gene_trans_map Trinity.fasta.gene_trans_map
@@ -202,10 +205,9 @@ Input:
 
 $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl --method DESeq2 --matrix RSEM.isoform.counts.matrix --samples_file samples.txt 
 
-
 ```
 
-OutPut 
+Output 
 The output DE analysis can be found in the output directory you specified (Default directory name is used method name). File with extension .DE_results contains log fold change and statistical significance of Transcripts
 
 ```
@@ -214,7 +216,7 @@ ls
 RSEM.gene.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results.MA_n_Volcano.pdf
 RSEM.gene.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results    
 ```
-Next step in analyzing differential expression is to extract most differentially expressed transcripts with significant FDR and fold-changes parameters and to cluster the transcripts according to their patterns of differential expression across the samples. 
+Next step in analyzing differential expression is to extract most differentially expressed transcripts with significant FDR and fold-change parameters and cluster the transcripts according to their patterns of differential expression across the samples. 
 
 ```
 $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../RSEM.isoform.TMM.EXPR.matrix --samples ../samples.txt 
