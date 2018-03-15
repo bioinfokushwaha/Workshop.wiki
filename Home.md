@@ -14,15 +14,15 @@ Trinity latest version can be found here :https://github.com/trinityrnaseq/trini
 This tutorial uses a small part of dataset of original dataset and a de novo assembly already generated. So, someone  have the opportunity to complete an assembly without using whole dataset.
 
 ### Availability the data
-Pair end Illumina data for RNAseq can be obtain from here: http://genomedata.org/rnaseq-tutorial/practical.tar
+Pair end Illumina data for RNAseq can be obtain from here
+[Download](http://genomedata.org/rnaseq-tutorial/practical.tar)
 (CB:rnaseq-tutorial)
 
 ### 1. Download of RNAseq data
 Download the input data to your tutorial working directory by using following unix commands
 
-`> $ mkdir $HOME/RNAseq && cd $HOME/RNASeq `
-
-`> $ wget http://genomedata.org/rnaseq-tutorial/practical.tar`
+`$ mkdir $HOME/RNAseq && cd $HOME/RNASeq `
+`$ wget http://genomedata.org/rnaseq-tutorial/practical.tar`
 
 
  
