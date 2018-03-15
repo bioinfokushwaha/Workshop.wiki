@@ -78,12 +78,15 @@ For transcriptome abundance estimation, Trinity include alignment-based methods 
   
 
 prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples.txt
-	Normal	Nrep1	NR1_r1.fastq.gz	NR1_r2.fastq.gz
-	Normal	Nrep2	NR2_r1.fastq.gz	NR2_r2.fastq.gz
-	Normal	Nrep3	NR3_r1.fastq.gz	NR3_r2.fastq.gz
-	Tumor	Trep1	TR1_r1.fastq.gz	TR1_r2.fastq.gz
-	Tumor	Trep2	TR2_r1.fastq.gz	TR2_r2.fastq.gz
-	Tumor	Trep3	TR3_r1.fastq.gz	TR3_r2.fastq.gz
+
+|Condition|Replicate|FW Read|RW Read|
+|---|---|---|---|
+|Normal|Nrep1|NR1_r1.fastq.gz|NR1_r2.fastq.gz|
+|Normal|Nrep2|NR2_r1.fastq.gz|NR2_r2.fastq.gz|
+|Normal|Nrep3|NR3_r1.fastq.gz|NR3_r2.fastq.gz|
+|Tumor|Trep1|TR1_r1.fastq.gz|TR1_r2.fastq.gz|
+|Tumor|Trep2|TR2_r1.fastq.gz|TR2_r2.fastq.gz|
+|Tumor|Trep3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
 
 ### 4.2 In order to perform mapping, we need to prepare reference for alignment and read count
 
