@@ -85,5 +85,5 @@ Run the Mapping and abundance estimation
 
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq 
         --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz \
-	      --est_method RSEM --aln_method bowtie2 --samples_file samples.txt
+	    --est_method RSEM --aln_method bowtie2 --samples_file samples.txt
 
