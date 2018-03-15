@@ -77,10 +77,12 @@ Copy Trinity assembly and gene-transcript mapping file from Trinity_data folder
      cp ~/Trinity_data/sample.txt ./
 
 In order to perform mapping, we need to prepare reference
+
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta \
 	--est_method RSEM --aln_method bowtie2 --trinity_mode --prep_reference
 
 Run the Mapping and abundance estimation
+
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq 
         --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz \
 	--est_method RSEM --aln_method bowtie2 --samples_file samples.txt
