@@ -11,7 +11,7 @@ Trinity is one of the RNASeq assembler; designed specifically for transcriptome 
 Trinity latest version can be found [here](https://github.com/trinityrnaseq/trinityrnaseq/releases)
 
 ### About the Tutorial
-This tutorial uses a small part of dataset of original dataset and a de novo assembly already generated. So, someone  have the opportunity to complete an assembly without using whole dataset.
+This tutorial uses a small part of original dataset. So, someone have the opportunity to complete an assembly without using whole dataset. But, already de novo assembly have been generated for exercise. 
 
 ### Availability the data
 Pair end Illumina data for RNAseq can be obtain from here
