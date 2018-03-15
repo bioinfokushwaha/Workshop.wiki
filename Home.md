@@ -62,9 +62,11 @@ fastqc *.fastq.gz
 ### 3. De novo assembly (Optional exercise: not needed, transcriptiome assembly is available in folder)
 Make a transcriptome assembly through extracted illumina reads
 
-	Trinity --seqType fq --leftTrinity --seqType fq \
+	Trinity --seqType fq --left \
 	--left NR1_r1.fastq.gz,NR2_r1.fastq.gz,NR3_r1.fastq.gz,TR1_r1.fastq.gz,TR2_r1.fastq.gz,TR3_r1.fastq.gz \
 	--right NR1_r2.fastq.gz,NR2_r2.fastq.gz,NR3_r2.fastq.gz,TR1_r2.fastq.gz,TR2_r2.fastq.gz,TR3_r2.fastq.gz \
 	--CPU 16 --max_memory 100G --full_cleanup
+
+### 4. Read Mapping 
 
 
