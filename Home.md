@@ -154,13 +154,12 @@ $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM Nrep1.gene
 
 
 Output: Script generate two output files
+
 ````
 Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
 ````
-
-
-| Gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
-| ---  | ---  | ---  | ---  | ---  | ---  | --- |
+| gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
+| ---  | ---  | ---  | ---  | ---  | --- | --- |
 | TRINITY_DN0_c0_g1  | 12.43  | 3.13  | 11.53  | 0.00  | 6.23  | 7.46 |
 | TRINITY_DN10000_c0_g1  | 8.93  | 4.49  | 0.00  | 4.45  | 0.00  | 0.00 |
 | TRINITY_DN10001_c0_g1  | 0.00  | 0.00  | 0.00  | 29.17  | 11.61  | 13.88 |
@@ -177,8 +176,7 @@ Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
 Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix 
 ````
 
-
-| Gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
+| Gene | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
 | ---  | ---  | ---  | ---  | ---  | ---  | --- |
 | TRINITY_DN0_c0_g1  | 56.802  | 14.335  | 47.686  | 0.000  | 26.010  | 29.102 |
 | TRINITY_DN10000_c0_g1  | 40.810  | 20.572  | 0.000  | 19.088  | 0.000  | 0.000 |
