@@ -56,7 +56,8 @@ It can be difficult when you have to process large number of files.
 ### 2. Quality Assessment and control (Optional exercise: not needed)
 
 Run FastQC on your fastq files before and after trimming:
-fastqc *.fastq.gz
+
+    fastqc *.fastq.gz
 
 
 ### 3. De novo assembly (Optional exercise: not needed, transcriptiome assembly is available in folder)
@@ -67,6 +68,6 @@ Make a transcriptome assembly through extracted illumina reads
 	--right NR1_r2.fastq.gz,NR2_r2.fastq.gz,NR3_r2.fastq.gz,TR1_r2.fastq.gz,TR2_r2.fastq.gz,TR3_r2.fastq.gz \
 	--CPU 16 --max_memory 100G --full_cleanup
 
-### 4. Read Mapping 
-
+### 4. Transcript abundance estimation
+For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon).
 
