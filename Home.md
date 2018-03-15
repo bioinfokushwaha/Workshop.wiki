@@ -133,14 +133,9 @@ Now we can get the rest of the files from the pre-computed example data
        cp ~/share/Day07/RSEM/* .
 
 Before moving further, we will change name of gene count files
-
-	for f in *rep*/*.genes.results ; 
-	do  DIR=$(dirname $f); 
-		echo $DIR; 
-		tail=.isoforms.results; 
-		cp $f $DIR$tail;  
-	done;
-
+```
+	for f in *rep*/*.genes.results ; do  DIR=$(dirname $f); echo $DIR; tail=.genes.results; cp $f $DIR$tail;  done;
+```
 ### 4.4 Gene and transcript expression matrices of samples
 We will make combine gene and transcript count for samples and perform normalization through Trinity toolkit script abundance_estimates_to_matrix.pl. First we list gene/isofrom files through unix command
 ```
