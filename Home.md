@@ -158,6 +158,7 @@ Output: Script generate two output files
 Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
 ````
 
+
 | Gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
 | ---  | ---  | ---  | ---  | ---  | ---  | --- |
 | TRINITY_DN0_c0_g1  | 12.43  | 3.13  | 11.53  | 0.00  | 6.23  | 7.46 |
@@ -170,9 +171,12 @@ Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
 | TRINITY_DN10007_c0_g1  | 9.13  | 2.30  | 11.30  | 9.24  | 2.30  | 5.52 |
 | TRINITY_DN10008_c0_g1  | 11.89  | 0.00  | 0.00  | 11.29  | 0.00  | 0.00 |
 
+
+
 ````
 Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix 
 ````
+
 
 | Gene  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
 | ---  | ---  | ---  | ---  | ---  | ---  | --- |
