@@ -68,7 +68,8 @@ Make a transcriptome assembly through extracted illumina reads
 	--right NR1_r2.fastq.gz,NR2_r2.fastq.gz,NR3_r2.fastq.gz,TR1_r2.fastq.gz,TR2_r2.fastq.gz,TR3_r2.fastq.gz \
 	--CPU 16 --max_memory 100G --full_cleanup
 
-##4. Transcript abundance estimation
+## 4. Transcript abundance estimation
+
 For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon). Good thing is that Trinity  comes with a script to facilitate running your choice tools to quantify transcript abundance.
 
 ### 4.1 Copy Trinity assembly and gene-transcript mapping file from Trinity_data folder
