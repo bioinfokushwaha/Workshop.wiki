@@ -98,6 +98,14 @@ prepare a tab-delimited text file indicating biological replicate and file relat
         --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz --thread 10\
 	    --est_method RSEM --aln_method bowtie2 --samples_file samples.txt
 
+RSEM output
+
+RSEM generates two output files containing the abundance estimation information:
+
+    RSEM.genes.results : EM read counts on a per-Trinity-gene, 'gene' used loosely here.
+    RSEM.isoforms.results : EM read counts per Trinity transcript 
+
+
 To facilitate running of multiple library, its good to make a script
 
 	for f in *_r1.fastq; 
