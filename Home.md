@@ -106,18 +106,18 @@ RSEM generates two output files containing the abundance estimation information:
     RSEM.isoforms.results : EM read counts per Trinity transcript 
 
 
-	gene_id|transcript_id(s)|length|effective_length|expected_count|TPM|FPKM
-        -------------------------------------------------------------------------
-	TRINITY_DN0_c0_g1_i1|TRINITY_DN0_c0_g1_i1|476.00|280.08|1.00|14.02|16.01
-	TRINITY_DN10000_c0_g1_i1|TRINITY_DN10000_c0_g1_i1|391.00|195.11|1.00|20.12|22.98
-	TRINITY_DN10001_c0_g1_i1|TRINITY_DN10001_c0_g1_i1|343.00|147.21|0.00|0.00|0.00
-	TRINITY_DN10003_c0_g1_i1|TRINITY_DN10003_c0_g1_i1|208.00|22.28|0.00|0.00|0.00
-	TRINITY_DN10004_c0_g1_i1|TRINITY_DN10004_c0_g1_i1|585.00|389.07|3.00|30.28|34.58
-	TRINITY_DN10005_c0_g1_i1|TRINITY_DN10005_c0_g1_i1|407.00|211.10|2.00|37.20|42.49
-	TRINITY_DN10006_c0_g1_i1|TRINITY_DN10006_c0_g1_i1|646.00|450.07|1.00|8.72|9.96
-	TRINITY_DN10007_c0_g1_i1|TRINITY_DN10007_c0_g1_i1|577.00|381.07|1.00|10.30|11.77
-	TRINITY_DN10008_c0_g1_i1|TRINITY_DN10008_c0_g1_i1|268.00|73.58|0.00|0.00|0.00
-	TRINITY_DN10009_c0_g1_i1|TRINITY_DN10009_c0_g1_i1|626.00|430.07|1.00|9.13|10.43
+	gene_id | transcript_id(s) | length | effective_length | expected_count | TPM | FPKM
+	TRINITY_DN0_c0_g1_i1 | TRINITY_DN0_c0_g1_i1 | 476.00 | 280.08 | 1.00 | 14.02 | 16.01
+	TRINITY_DN10000_c0_g1_i1 | TRINITY_DN10000_c0_g1_i1 | 391.00 | 195.11 | 1.00 | 20.12 | 22.98
+	TRINITY_DN10001_c0_g1_i1 | TRINITY_DN10001_c0_g1_i1 | 343.00 | 147.21 | 0.00 | 0.00 | 0.00
+	TRINITY_DN10003_c0_g1_i1 | TRINITY_DN10003_c0_g1_i1 | 208.00 | 22.28 | 0.00 | 0.00 | 0.00
+	TRINITY_DN10004_c0_g1_i1 | TRINITY_DN10004_c0_g1_i1 | 585.00 | 389.07 | 3.00 | 30.28 | 34.58
+	TRINITY_DN10005_c0_g1_i1 | TRINITY_DN10005_c0_g1_i1 | 407.00 | 211.10 | 2.00 | 37.20 | 42.49
+	TRINITY_DN10006_c0_g1_i1 | TRINITY_DN10006_c0_g1_i1 | 646.00 | 450.07 | 1.00 | 8.72 | 9.96
+	TRINITY_DN10007_c0_g1_i1 | TRINITY_DN10007_c0_g1_i1 | 577.00 | 381.07 | 1.00 | 10.30 | 11.77
+	TRINITY_DN10008_c0_g1_i1 | TRINITY_DN10008_c0_g1_i1 | 268.00 | 73.58 | 0.00 | 0.00 | 0.00
+	TRINITY_DN10009_c0_g1_i1 | TRINITY_DN10009_c0_g1_i1 | 626.00 | 430.07 | 1.00 | 9.13 | 10.43
+
 
 
 To facilitate running of multiple library, its good to make a script
