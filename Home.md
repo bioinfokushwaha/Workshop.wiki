@@ -107,4 +107,5 @@ To facilitate running of multiple library, its good to make a script
 	--samples_file samples.txt --left $file$tail1 --right $file$tail2 --thread 8; done;
 
 Now we can get the rest of the files from the pre-computed example data
-     cp ~/share/Day07/RSEM/* .
+     
+       cp ~/share/Day07/RSEM/* .
