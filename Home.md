@@ -143,15 +143,14 @@ Before moving further, we will change name of gene count files
 
 ### 4.4 Gene and transcript expression matrices of samples
 We will make combine gene and transcript count for samples and perform normalization through Trinity toolkit script abundance_estimates_to_matrix.pl. First we list gene/isofrom files through unix command
-
+````
     ls |grep "genes"|tr "\n" " "
+````
 
 Trinity script support two type normalization i.e. TMM|UpperQuartile. Now we can execute script to generate raw count and normalized matrix 
 
-
-	$TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM \
-	Nrep1.genes.results Nrep2.genes.results Nrep3.genes.results Trep1.genes.results Trep2.genes.results Trep3.genes.results \
-	--gene_trans_map Trinity.fasta.gene_trans_map
+````
+$TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM Nrep1.genes.results Nrep2.genes.results Nrep3.genes.results Trep1.genes.results Trep2.genes.results Trep3.genes.results --gene_trans_map Trinity.fasta.gene_trans_map ````
 
 
 Output: Script generate two output files
@@ -186,4 +185,5 @@ Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix
 | TRINITY_DN10006_c0_g1  | 26.482  | 8.916  | 0.000  | 0.000  | 8.167  | 0.000 |
 | TRINITY_DN10007_c0_g1  | 41.719  | 10.531  | 46.751  | 39.679  | 9.624  | 21.532 |
 | TRINITY_DN10008_c0_g1  | 54.342  | 0.000  | 0.000  | 48.488  | 0.000  | 0.000 |
+
 
