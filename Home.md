@@ -1,8 +1,8 @@
 # Differential Gene Expression Practical
 
 ### The following details the steps involved in:
-* Generating a de novo RNASeq assembly using the Trinity
-* Evaluating the quality of the assembly 
+* Generating a de novo RNASeq assembly using the Trinity (optional)
+* Evaluating the quality of the assembly  (optional)
 * Quantifying transcript expression levels
 * Identifying differentially expressed (DE) transcripts
 
