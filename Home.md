@@ -8,7 +8,7 @@
 
 ### About Trinity
 Trinity is one of the RNASeq assembler; designed specifically for transcriptome assembly. Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly,applied sequentially to process large volumes of RNA-seq reads.Trinity assembles a transcriptome by first extending individual RNA-seq reads into longer contigs, building many de Bruijn graphs from these contigs, and then deriving all the splicing-isoform-representing paths in each graph. One of the good things about the Trinity is that it allows post assembly analysis i.e. assembly evaluation, quantification and differential expression analysis.
-Trinity latest version can be found here :https://github.com/trinityrnaseq/trinityrnaseq/releases
+Trinity latest version can be found [here](https://github.com/trinityrnaseq/trinityrnaseq/releases)
 
 ### About the Tutorial
 This tutorial uses a small part of dataset of original dataset and a de novo assembly already generated. So, someone  have the opportunity to complete an assembly without using whole dataset.
