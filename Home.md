@@ -172,6 +172,36 @@ Before moving further, we will change name of gene count files
 ```
 Similarly, you can do it for isoforms count files
 
+
+**Abundance estimation by using Salmon:** Salmon is a new tool for the estimation of transcript expression. It is very accurate and fast. To run Salmon, a FASTA file containing your reference transcripts and a FASTQ files containing your reads. Try to running salmon in separate folder for the sake of comparison.
+
+```
+mkdir Salmon && cd Salmon
+```
+
+Prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples_salmon.txt in side Salmon folder
+
+|Condition|Replicate|FR|RR|
+|---|---|---|---|
+|Normal|Nrep1|../NR1_r1.fastq.gz|../NR1_r2.fastq.gz|
+|Normal|Nrep2|../NR2_r1.fastq.gz|../NR2_r2.fastq.gz|
+|Normal|Nrep3|../NR3_r1.fastq.gz|../NR3_r2.fastq.gz|
+|Tumor|Trep1|../TR1_r1.fastq.gz|../TR1_r2.fastq.gz|
+|Tumor|Trep2|../TR2_r1.fastq.gz|../TR2_r2.fastq.gz|
+|Tumor|Trep3|../TR3_r1.fastq.gz|../TR3_r2.fastq.gz|
+
+Now run script for alignment and quantification.
+```
+$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts ../Trinity.fasta --est_method salmon --samples_file samples_salmon.txt --seqType fq --prep_reference
+```
+
+Output: You will have two output files after run:
+```
+quant.sf : transcript abundance estimates 
+quant.sf.genes : gene-level abundance estimates 
+```
+
+
 ### 4.4 Gene and transcript expression matrices of samples
 We will make combine gene and transcript count for samples and perform normalization through Trinity toolkit script abundance_estimates_to_matrix.pl. First we list genes/isofroms files through unix command
 ```
@@ -180,8 +210,14 @@ We will make combine gene and transcript count for samples and perform normaliza
 
 Trinity script support two type normalization i.e. TMM and UpperQuartile. Now we can execute script to generate raw count and normalized matrix bu using either of method.
 
+
+Essential Parameters:
+--est_method: RSEM|eXpress|kallisto|salmon (For exercise only RSEM and salmon)
+--gene_trans_map: generated during mapping step with extension ".gene_trans_map"
+
 ```
-$TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM Nrep1.genes.results Nrep2.genes.results Nrep3.genes.results Trep1.genes.results Trep2.genes.results Trep3.genes.results --gene_trans_map Trinity.fasta.gene_trans_map
+$TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM \
+Nrep1.genes.results Nrep2.genes.results Nrep3.genes.results Trep1.genes.results Trep2.genes.results Trep3.genes.results --gene_trans_map Trinity.fasta.gene_trans_map
 ```
 
 Output: Script generate two output files
