@@ -200,6 +200,19 @@ Output: You will have two output files after run:
 quant.sf : transcript abundance estimates 
 quant.sf.genes : gene-level abundance estimates 
 ```
+Salmon format of output with key essential metrics:
+
+| Name  | Length  | EffectiveLength  | TPM  | NumReads |
+| ----  | ----  | ----  | ----  | ---- |
+| TRINITY_DN9416_c0_g1_i1  | 237  | 68.925  | 36.771692  | 1.000000 |
+| TRINITY_DN9446_c0_g1_i1  | 290  | 116.886  | 21.683352  | 1.000000 |
+| TRINITY_DN9487_c0_g1_i1  | 228  | 61.580  | 0.000000  | 0.000000 |
+| TRINITY_DN9436_c0_g1_i1  | 307  | 133.281  | 0.000000  | 0.000000 |
+| TRINITY_DN9463_c0_g1_i1  | 304  | 130.370  | 0.000000  | 0.000000 |
+| TRINITY_DN9489_c0_g1_i1  | 220  | 55.296  | 45.834966  | 1.000000 |
+| TRINITY_DN9421_c0_g1_i1  | 256  | 85.307  | 29.710052  | 1.000000 |
+| TRINITY_DN9438_c0_g1_i1  | 503  | 328.152  | 46.340893  | 6.000000 |
+| TRINITY_DN9461_c0_g1_i1  | 239  | 70.603  | 0.000000  | 0.000000 |
 
 
 ### 4.4 Gene and transcript expression matrices of samples
@@ -212,8 +225,11 @@ Trinity script support two type normalization i.e. TMM and UpperQuartile. Now we
 
 
 Essential Parameters:
+
 --est_method: RSEM|eXpress|kallisto|salmon (For exercise only RSEM and salmon)
+
 --gene_trans_map: generated during mapping step with extension ".gene_trans_map"
+
 
 ```
 $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM \
