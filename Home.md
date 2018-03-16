@@ -192,8 +192,37 @@ Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix
 | TRINITY_DN2064_c5_g12_i1  | 0.000  | 13.266  | 0.000  | 38.027  | 24.411  | 13.017 |
 
 
+## 5. Evaluation of biological replicates of samples
 
-## Differential Gene Expression Analysis
+RNA sequence generation is chain of steps. So, it is very important to examine any confounding issues caused in whole process. Conceptually, replicates should be more similar to each other than different replicate of other samples because we assuming that the signal in the data is more stronger than noise. Trinity facilitate evaluation of replicate through 'PtR' script which generate various charts and plots based on a matrix input file in pdf format.
+
+### 5.1 Compare your replicates within sample
+
+Run PtR script to compare your biological replicates of samples:
+```
+$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m RSEM.genes.counts.matrix \
+-s samples.txt  --log2 --compare_replicates
+```
+Output: Script will generate one pdf report for each of our sample. View each of these pdf-formatted reports in your browser or terminal. Each sample file contains: Sum of mapped fragment/replicates, Pairwise scatter plot of log2(read counts)/transcript, Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) and Pearson correlation between replicates
+
+```
+$ xdg-open Tumor.rep_compare.pdf 
+OR 
+$ gnome-open Tumor.rep_compare.pdf
+```
+### 5.2 Compare your replicates across all samples
+PtR script generate a replicate correlation plot which contains all replicates across all samples:
+
+```
+$ $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
+      -m RSEM.genes.counts.matrix -s samples.txt \
+      --log2 --sample_cor_matrix
+
+```
+
+
+
+## 6. Differential Gene Expression Analysis
 Differentially expressed transcripts or genes will be identified through running run_DE_analysis.pl script of Trinity pipeline. Script will perform pairwise comparisons among samples. We will use gene/transcripts.counts.matrix file to analyze transcripts.
 
 
