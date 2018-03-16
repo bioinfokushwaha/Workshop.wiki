@@ -341,4 +341,11 @@ $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../R
 ```
 
 
+**Bibliography**
+
+    Trinity: https://github.com/trinityrnaseq/trinityrnaseq/wiki
+    RSEM: https://github.com/deweylab/RSEM/blob/master/README.md
+    Salmon: http://salmon.readthedocs.io/en/latest/salmon.html
+    DESeq2: http://bioconductor.org/packages/release/bioc/manuals/DESeq2/man/DESeq2.pdf
+
 
