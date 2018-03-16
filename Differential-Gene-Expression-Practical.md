@@ -338,7 +338,7 @@ Next step in analyzing differential expression is to extract most differentially
 $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../RSEM.isoform.TMM.EXPR.matrix --samples ../samples.txt 
 ```
 
-**Assignment:**
+**Exercise:**
 
 Generate list of differentially expressed gene at log2foldchange 2 and p-value cut-off 0.05 for below given combination and report a list of overlapping DEGs.
 
