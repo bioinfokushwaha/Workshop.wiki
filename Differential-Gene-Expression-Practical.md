@@ -1,5 +1,3 @@
-# Differential Gene Expression Practical
-
 ### The following steps are involved:
 * Data download
 * Quality assessment and control (optional:not need for exercise)
