@@ -120,9 +120,6 @@ RSEM output: RSEM generates two output files containing the abundance estimation
 | TRINITY_DN10009_c0_g1_i1  | TRINITY_DN10009_c0_g1_i1  | 626.00  | 430.07  | 1.00  | 9.13  | 10.43 |
 
 
-
-
-
 To facilitate running of multiple library, its good to make a script
   
 ```     
@@ -200,7 +197,7 @@ RNA sequence generation is chain of steps. So, it is very important to examine a
 
 Run PtR script to compare your biological replicates of samples:
 ```
-$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m RSEM.genes.counts.matrix \
+$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m RSEM.gene.counts.matrix \
 -s samples.txt  --log2 --compare_replicates
 ```
 Output: Script will generate one pdf report for each of our sample. View each of these pdf-formatted reports in your browser or terminal. Each sample file contains: Sum of mapped fragment/replicates, Pairwise scatter plot of log2(read counts)/transcript, Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) and Pearson correlation between replicates
@@ -215,11 +212,20 @@ PtR script generate a replicate correlation plot which contains all replicates a
 
 ```
 $ $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
-      -m RSEM.genes.counts.matrix -s samples.txt \
+      -m RSEM.gene.counts.matrix -s samples.txt \
       --log2 --sample_cor_matrix
 
 ```
 
+### 5.3 Comparing samples through PCA
+
+```
+ $TRINITY_HOME/Analysis/DifferentialExpression/PtR\
+       -m Trinity_trans.counts.matrix -s samples.txt\
+       --log2 --CPM --prin_comp 3
+```
+
+Make your own interpretation for replicate evaluation through all the generated results.
 
 
 ## 6. Differential Gene Expression Analysis
