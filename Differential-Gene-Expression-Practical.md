@@ -338,6 +338,15 @@ Next step in analyzing differential expression is to extract most differentially
 $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../RSEM.isoform.TMM.EXPR.matrix --samples ../samples.txt 
 ```
 
+**Assignment:**
+
+Generate list of differentially expressed gene at log2foldchange 2 and p-value cut-off 0.05 for below given combination and report a list of overlapping DEGs.
+
+1) Abundance estimation by RSEM, TMM cross_sample_norm and DESeq2
+2) Abundance estimation by RSEM, UpperQuartile cross_sample_norm and DESeq2
+3) Abundance estimation by Salmon, TMM cross_sample_norm and DESeq2
+4) Abundance estimation by Salmon, UpperQuartile cross_sample_norm and DESeq2
+
 
 **Bibliography**
 
