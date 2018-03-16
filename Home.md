@@ -11,7 +11,7 @@
 
 ### About the Tutorial
 This tutorial is based on Trinity toolkit script and programs along with other software and tools. For the exercise, 
-a small part of original dataset have been used. So, participants have the opportunity to complete an assembly without using whole dataset. But, already QC and de novo assembly have been performed for exercise. 
+a small part of original dataset have been used. So, participants have the opportunity to complete an assembly without using whole dataset. But, already QC and de novo assembly have been performed for exercise to save time. 
 
 
 ### Availability of data
@@ -19,7 +19,7 @@ Pair end Illumina data for exercise can be download from here:
 [Download](http://genomedata.org/rnaseq-tutorial/practical.tar)
 (CB:rnaseq-tutorial)
 
-## 1. Download of RNAseq data
+## 1. RNAseq data download
 Download the input data to your tutorial working directory by using following unix commands
 
 ```
@@ -34,7 +34,7 @@ $ tar -xvf practical.tar
 $ ls
 ```
 
-May be it is better to change file name for convenience
+May be, it is better to change file name for convenience
 ```
     mv hcc1395_normal_rep1_r1.fastq.gz NR1_r1.fastq.gz
     mv hcc1395_normal_rep1_r2.fastq.gz NR1_r2.fastq.gz
