@@ -1,37 +1,41 @@
 # Differential Gene Expression Practical
 
-### The following details the steps involved in:
-* Generating a de novo RNASeq assembly using the Trinity (optional)
-* Evaluating the quality of the assembly  (optional)
+### The following steps are involved:
+* Data download
+* Quality assessment and control (optional:not need for exercise)
+* de novo RNASeq assembly through Trinity (optional:not need for exercise)
+* Evaluating the quality of the assembly  (optional: not need for exercise)
 * Quantifying transcript expression levels
 * Identifying differentially expressed (DE) transcripts
 
-### About Trinity
-Trinity is one of the RNASeq assembler; designed specifically for transcriptome assembly. Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly,applied sequentially to process large volumes of RNA-seq reads.Trinity assembles a transcriptome by first extending individual RNA-seq reads into longer contigs, building many de Bruijn graphs from these contigs, and then deriving all the splicing-isoform-representing paths in each graph. One of the good things about the Trinity is that it allows post assembly analysis i.e. assembly evaluation, quantification and differential expression analysis.
-Trinity latest version can be found [here](https://github.com/trinityrnaseq/trinityrnaseq/releases)
 
 ### About the Tutorial
-This tutorial uses a small part of original dataset. So, someone have the opportunity to complete an assembly without using whole dataset. But, already de novo assembly have been generated for exercise. 
+This tutorial is based on Trinity toolkit script and programs along with other software and tools. For the exercise, 
+a small part of original dataset have been used. So, participants have the opportunity to complete an assembly without using whole dataset. But, already QC and de novo assembly have been performed for exercise. 
 
-### Availability the data
-Pair end Illumina data for practical can be obtain from here
+
+### Availability of data
+Pair end Illumina data for exercise can be download from here:
 [Download](http://genomedata.org/rnaseq-tutorial/practical.tar)
 (CB:rnaseq-tutorial)
 
-### 1. Download of RNAseq data
+## 1. Download of RNAseq data
 Download the input data to your tutorial working directory by using following unix commands
 
-
-    $ mkdir $HOME/RNAseq && cd $HOME/RNASeq && mkdir Data && cd Data
-    $ wget http://genomedata.org/rnaseq-tutorial/practical.tar
+```
+$ mkdir $HOME/RNAseq && cd $HOME/RNASeq && mkdir Data && cd Data
+$ wget http://genomedata.org/rnaseq-tutorial/practical.tar
+```
 
 Unpack the downloaded data. You will have 6 sets (12 files) of paired end fastq files in fastq format.
 
-     $ tar -xvf practical.tar
-     $ ls
+```
+$ tar -xvf practical.tar
+$ ls
+```
 
-May be it is better to change file name for convenience (optional) 
-
+May be it is better to change file name for convenience
+```
     mv hcc1395_normal_rep1_r1.fastq.gz NR1_r1.fastq.gz
     mv hcc1395_normal_rep1_r2.fastq.gz NR1_r2.fastq.gz
     mv hcc1395_normal_rep2_r1.fastq.gz NR2_r1.fastq.gz
@@ -44,7 +48,7 @@ May be it is better to change file name for convenience (optional)
     mv hcc1395_tumor_rep2_r2.fastq.gz TR2_r2.fastq.gz
     mv hcc1395_tumor_rep3_r1.fastq.gz TR3_r1.fastq.gz
     mv hcc1395_tumor_rep3_r2.fastq.gz TR3_r2.fastq.gz
-
+```
 It can be difficult when you have large number of files for processing.
 
     #!/bin/bash
@@ -53,33 +57,38 @@ It can be difficult when you have large number of files for processing.
     mv ${f} ${file} ;
     done;
 
-### 2. Quality Assessment and control (Optional exercise: not needed)
+## 2. Quality assessment and control (Optional exercise: not needed for exercise)
 
-Run FastQC on your fastq files before and after trimming:
+   Run FastQC on your fastq files before and after trimming:
 
+```
     fastqc *.fastq.gz
+```
 
+## 3. De novo assembly through Trinity (Optional exercise: transcriptiome assembly is available in exercise folder)
+Trinity is one of the RNASeq assembler; designed specifically for transcriptome assembly. Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly,applied sequentially to process large volumes of RNAseq reads. Trinity assembles a transcriptome by first extending individual RNA-seq reads into longer contigs, building many de Bruijn graphs from these contigs, and then deriving all the splicing-isoform-representing paths in each graph. One of the good things about the Trinity toolkit is that it allows post assembly analysis i.e. assembly evaluation, quantification and differential expression analysis. Trinity latest version can be found [here](https://github.com/trinityrnaseq/trinityrnaseq/releases)
 
-### 3. De novo assembly (Optional exercise: not needed, transcriptiome assembly is available in folder)
 Make a transcriptome assembly through extracted illumina reads
-
+```
 	Trinity --seqType fq --left \
 	--left NR1_r1.fastq.gz,NR2_r1.fastq.gz,NR3_r1.fastq.gz,TR1_r1.fastq.gz,TR2_r1.fastq.gz,TR3_r1.fastq.gz \
 	--right NR1_r2.fastq.gz,NR2_r2.fastq.gz,NR3_r2.fastq.gz,TR1_r2.fastq.gz,TR2_r2.fastq.gz,TR3_r2.fastq.gz \
 	--CPU 16 --max_memory 100G --full_cleanup
+```
 
 ## 4. Transcript abundance estimation
 
-For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon). Good thing is that Trinity  comes with a script to facilitate running your choice tools to quantify transcript abundance.
+For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon). Good thing is that Trinity comes with a script to facilitate running your choice tools to quantify transcript abundance.
 
-### 4.1 Copy Trinity assembly and gene-transcript mapping file from Trinity_data folder
+### 4.1 Copy Trinity assembly and gene-transcript mapping file from Day07 folder
+```
      cp ~/share/Day07/Trinity.fasta.gene_trans_map ./
      cp ~/share/Day07/Trinity.fasta ./
-  
+```
 
-prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples.txt
+Prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples.txt
 
-|Condition|Replicate|FW Read|RW Read|
+|Condition|Replicate|FR|RR|
 |---|---|---|---|
 |Normal|Nrep1|NR1_r1.fastq.gz|NR1_r2.fastq.gz|
 |Normal|Nrep2|NR2_r1.fastq.gz|NR2_r2.fastq.gz|
@@ -89,22 +98,23 @@ prepare a tab-delimited text file indicating biological replicate and file relat
 |Tumor|Trep3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
 
 ### 4.2 Prepare reference for alignment and read count
-
+```
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta \
 	--est_method RSEM --aln_method bowtie2 --trinity_mode --prep_reference
-
-
+```
 
 ### 4.3 Run read mapping and abundance estimation
-
+```
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq 
         --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz --thread 10\
 	    --est_method RSEM --aln_method bowtie2 --samples_file samples.txt
-
+```
 RSEM output: RSEM generates two output files containing the abundance estimation information
 
+````
     RSEM.genes.results : EM read counts on a per-Trinity-gene, 'gene' used loosely here.
     RSEM.isoforms.results : EM read counts per Trinity transcript 
+````
 
 | gene_id  | transcript_id(s)  | length  | effective_length  | expected_count  | TPM  | FPKM |
 | ----  | ----  | ----  | ----  | ----  | ----  | ---- |
