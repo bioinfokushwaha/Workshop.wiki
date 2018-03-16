@@ -105,18 +105,39 @@ Prepare a tab-delimited text file indicating biological replicate and file relat
 
 ### 4.3 Run read mapping and abundance estimation
 ```
+Essential Input
+--transcripts: Genome/transcript fasta file
+--seqType:fq|fa
+
+If Paired-end:
+--left: FR.fastq
+--right: RR.fastq
+OR
+Single-end
+--single: single.fastq
+
+--samples_file:samples.txt
+
+--est_method:
+alignment_based:  RSEM|eXpress       
+alignment_free: kallisto|salmon
+```
+**Abundance estimation using RSEM:**
+RSEM uses strategy of expectation maximization to assign reads according to maximum likelihood estimates. The script will use Bowtie aligner to align reads, and RSEM will estimate expression values for each transcripts individually for each replicate. 
+
+```
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq 
         --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz --thread 10\
 	    --est_method RSEM --aln_method bowtie2 --samples_file samples.txt
 ```
-RSEM output: RSEM generates two output files containing the abundance estimation information
+RSEM output: RSEM generates two output files containing the abundance estimation information andTop lines of files shown below in table.
 
 ````
-    RSEM.genes.results : EM read counts on a per-Trinity-gene, 'gene' used loosely here.
+    RSEM.genes.results : EM read counts on a per-Trinity-gene
     RSEM.isoforms.results : EM read counts per Trinity transcript 
 ````
 
-| gene_id  | transcript_id(s)  | length  | effective_length  | expected_count  | TPM  | FPKM |
+| transcript_id(s)  | gene_id  | length  | effective_length  | expected_count  | TPM  | FPKM |
 | ----  | ----  | ----  | ----  | ----  | ----  | ---- |
 | TRINITY_DN0_c0_g1_i1  | TRINITY_DN0_c0_g1_i1  | 476.00  | 280.08  | 1.00  | 14.02  | 16.01 |
 | TRINITY_DN10000_c0_g1_i1  | TRINITY_DN10000_c0_g1_i1  | 391.00  | 195.11  | 1.00  | 20.12  | 22.98 |
