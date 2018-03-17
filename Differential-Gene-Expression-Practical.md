@@ -98,7 +98,7 @@ Prepare a tab-delimited text file indicating biological replicate and file relat
 ### 4.2 Prepare reference for alignment and read count
 ```
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta \
-	--est_method RSEM --aln_method bowtie2 --trinity_mode --prep_reference
+	--est_method RSEM --aln_method bowtie2 --trinity_mode --prep_reference --out_dir ./
 ```
 
 ### 4.3 Run read mapping and abundance estimation
