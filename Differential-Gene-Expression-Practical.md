@@ -165,15 +165,20 @@ Mapping of all fastq files will take time. But, we can get the rest of the files
 
 Before moving further, we will change name of gene count files
 ```
-	for f in *rep*/*.genes.results ; do  DIR=$(dirname $f); echo $DIR; tail=.genes.results; cp $f $DIR$tail;  done;
+	for f in TR*/*.isoforms.results ; do  DIR=$(dirname $f); echo $DIR; tail=.isoforms.results; cp $f $DIR$tail; 
+        for f in NR*/*.isoforms.results ; do  DIR=$(dirname $f); echo $DIR; tail=.isoforms.results; cp $f $DIR$tail;  done; done;
 ```
-Similarly, you can do it for isoforms count files
+Similarly, you can do it for gene count files
 
 
 **Abundance estimation by using Salmon:** Salmon is a new tool for the estimation of transcript expression. It is very accurate and fast. To run Salmon, a FASTA file containing your reference transcripts and a FASTQ files containing your reads. Try to running salmon in separate folder for the sake of comparison.
 
 ```
 mkdir Salmon && cd Salmon
+cp ../Trinity.fasta ./
+
+$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts Trinity.fasta --est_method salmon  --seqType fq --prep_reference --output_dir ./
+
 ```
 
 Prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples_salmon.txt in side Salmon folder
@@ -189,7 +194,7 @@ Prepare a tab-delimited text file indicating biological replicate and file relat
 
 Now run script for alignment and quantification.
 ```
-$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts ../Trinity.fasta --est_method salmon --samples_file samples_salmon.txt --seqType fq --prep_reference
+TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts ../Trinity.fasta --est_method salmon  --seqType fq --prep_reference --output_dir ./
 ```
 
 Output: You will have two output files after run:
