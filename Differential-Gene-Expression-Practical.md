@@ -153,11 +153,12 @@ To facilitate running of multiple library, its good to make a script
   
 ```     
         #!/bin/bash
-	for f in *_r1.fastq; 
+	for f in *_r1.fastq.gz; 
 	do file=${f%_*}; echo $file; 
-	tail1=_r1.fastq; tail2=_r2.fastq; 
-	$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts Trinity.fasta --est_method RSEM --aln_method bowtie2 \
-	--samples_file samples.txt --left $file$tail1 --right $file$tail2 --thread 2; done;
+	tail1=_r1.fastq.gz; tail2=_r2.fastq.gz; 
+	$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts Trinity.fasta 
+        --est_method RSEM --aln_method bowtie2 \
+	--left $file$tail1 --right $file$tail2 --thread 2 --output_dir $file; done;
 ```
 
 Mapping of all fastq files will take time. But, we can get the rest of the files from the pre-computed example data
