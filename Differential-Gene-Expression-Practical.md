@@ -278,8 +278,7 @@ RNA sequence generation is chain of steps. So, it is very important to examine a
 
 Run PtR script to compare your biological replicates of samples:
 ```
-$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m RSEM.gene.counts.matrix \
--s samples.txt  --log2 --compare_replicates
+$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m matrix.counts.matrix -s samples.txt  --log2 --compare_replicates 
 ```
 Output: Script will generate one pdf report for each of our sample. View each of these pdf-formatted reports in your browser or terminal. Each sample file contains: Sum of mapped fragment/replicates, Pairwise scatter plot of log2(read counts)/transcript, Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) and Pearson correlation between replicates
 
@@ -292,18 +291,14 @@ $ gnome-open Tumor.rep_compare.pdf
 PtR script generate a replicate correlation plot which contains all replicates across all samples:
 
 ```
-$ $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
-      -m RSEM.gene.counts.matrix -s samples.txt \
-      --log2 --sample_cor_matrix
+$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m matrix.counts.matrix -s samples.txt --log2 --sample_cor_matrix
 
 ```
 
 ### 5.3 Comparing samples through PCA
 
 ```
- $TRINITY_HOME/Analysis/DifferentialExpression/PtR\
-       -m Trinity_trans.counts.matrix -s samples.txt\
-       --log2 --CPM --prin_comp 3
+ $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m matrix.counts.matrix -s samples.txt --log2 --CPM --prin_comp 3
 ```
 
 Make your own interpretation for replicate evaluation through all the generated results.
