@@ -125,7 +125,7 @@ RSEM uses strategy of expectation maximization to assign reads according to maxi
 
 ```
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq 
-        --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz --thread 10\
+        --left NR1_r1.fastq.gz --right NR1_r2.fastq.gz --thread 2\
 	    --est_method RSEM --aln_method bowtie2 --samples_file samples.txt
 ```
 RSEM output: RSEM generates two output files containing the abundance estimation information andTop lines of files shown below in table.
@@ -157,7 +157,7 @@ To facilitate running of multiple library, its good to make a script
 	do file=${f%_*}; echo $file; 
 	tail1=_r1.fastq; tail2=_r2.fastq; 
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts Trinity.fasta --est_method RSEM --aln_method bowtie2 \
-	--samples_file samples.txt --left $file$tail1 --right $file$tail2 --thread 8; done;
+	--samples_file samples.txt --left $file$tail1 --right $file$tail2 --thread 2; done;
 ```
 
 Mapping of all fastq files will take time. But, we can get the rest of the files from the pre-computed example data
