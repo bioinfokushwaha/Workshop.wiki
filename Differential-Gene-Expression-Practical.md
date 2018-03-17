@@ -292,10 +292,10 @@ $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../I
 
 Generate list of differentially expressed gene at log2foldchange 2 and p-value cut-off 0.05 for below given combination and report a list of overlapping DEGs.
 
-1) Abundance estimation by RSEM, TMM cross_sample_norm and DESeq2
-2) Abundance estimation by RSEM, UpperQuartile cross_sample_norm and DESeq2
-3) Abundance estimation by RSEM, TMM cross_sample_norm and edgeR
-4) Abundance estimation by RSEM, UpperQuartile cross_sample_norm and edgeR
+1) Abundance estimation by RSEM, cross_sample_norm by TMM and DESeq2
+2) Abundance estimation by RSEM, cross_sample_norm by UpperQuartile and DESeq2
+3) Abundance estimation by RSEM, cross_sample_norm by TMM and edgeR
+4) Abundance estimation by RSEM, cross_sample_norm by UpperQuartile and edgeR
 
 
 **Bibliography**
