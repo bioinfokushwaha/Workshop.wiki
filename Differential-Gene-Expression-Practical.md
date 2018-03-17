@@ -88,12 +88,12 @@ Prepare a tab-delimited text file indicating biological replicate and file relat
 
 |Condition|Replicate|FR|RR|
 |---|---|---|---|
-|Normal|Nrep1|NR1_r1.fastq.gz|NR1_r2.fastq.gz|
-|Normal|Nrep2|NR2_r1.fastq.gz|NR2_r2.fastq.gz|
-|Normal|Nrep3|NR3_r1.fastq.gz|NR3_r2.fastq.gz|
-|Tumor|Trep1|TR1_r1.fastq.gz|TR1_r2.fastq.gz|
-|Tumor|Trep2|TR2_r1.fastq.gz|TR2_r2.fastq.gz|
-|Tumor|Trep3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
+|Normal|NR1|NR1_r1.fastq.gz|NR1_r2.fastq.gz|
+|Normal|NR2|NR2_r1.fastq.gz|NR2_r2.fastq.gz|
+|Normal|NR3|NR3_r1.fastq.gz|NR3_r2.fastq.gz|
+|Tumor|TR1|TR1_r1.fastq.gz|TR1_r2.fastq.gz|
+|Tumor|TR2|TR2_r1.fastq.gz|TR2_r2.fastq.gz|
+|Tumor|TR3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
 
 ### 4.2 Prepare reference for alignment and read count
 ```
@@ -171,52 +171,6 @@ Before moving further, we will change name of gene count files
 Similarly, you can do it for gene count files
 
 
-**Abundance estimation by using Salmon:** Salmon is a new tool for the estimation of transcript expression. It is very accurate and fast. To run Salmon, a FASTA file containing your reference transcripts and a FASTQ files containing your reads. Try to running salmon in separate folder for the sake of comparison.
-
-```
-mkdir Salmon && cd Salmon
-cp ../Trinity.fasta ./
-
-$TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts Trinity.fasta --est_method salmon  --seqType fq --prep_reference --output_dir ./
-
-```
-
-Prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples_salmon.txt in side Salmon folder
-
-|Condition|Replicate|FR|RR|
-|---|---|---|---|
-|Normal|Nrep1|../NR1_r1.fastq.gz|../NR1_r2.fastq.gz|
-|Normal|Nrep2|../NR2_r1.fastq.gz|../NR2_r2.fastq.gz|
-|Normal|Nrep3|../NR3_r1.fastq.gz|../NR3_r2.fastq.gz|
-|Tumor|Trep1|../TR1_r1.fastq.gz|../TR1_r2.fastq.gz|
-|Tumor|Trep2|../TR2_r1.fastq.gz|../TR2_r2.fastq.gz|
-|Tumor|Trep3|../TR3_r1.fastq.gz|../TR3_r2.fastq.gz|
-
-Now run script for alignment and quantification.
-```
-TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq --transcripts ../Trinity.fasta --est_method salmon  --seqType fq --prep_reference --output_dir ./
-```
-
-Output: You will have two output files after run:
-```
-quant.sf : transcript abundance estimates 
-quant.sf.genes : gene-level abundance estimates 
-```
-Salmon format of output with key essential metrics:
-
-| Name  | Length  | EffectiveLength  | TPM  | NumReads |
-| ----  | ----  | ----  | ----  | ---- |
-| TRINITY_DN9416_c0_g1_i1  | 237  | 68.925  | 36.771692  | 1.000000 |
-| TRINITY_DN9446_c0_g1_i1  | 290  | 116.886  | 21.683352  | 1.000000 |
-| TRINITY_DN9487_c0_g1_i1  | 228  | 61.580  | 0.000000  | 0.000000 |
-| TRINITY_DN9436_c0_g1_i1  | 307  | 133.281  | 0.000000  | 0.000000 |
-| TRINITY_DN9463_c0_g1_i1  | 304  | 130.370  | 0.000000  | 0.000000 |
-| TRINITY_DN9489_c0_g1_i1  | 220  | 55.296  | 45.834966  | 1.000000 |
-| TRINITY_DN9421_c0_g1_i1  | 256  | 85.307  | 29.710052  | 1.000000 |
-| TRINITY_DN9438_c0_g1_i1  | 503  | 328.152  | 46.340893  | 6.000000 |
-| TRINITY_DN9461_c0_g1_i1  | 239  | 70.603  | 0.000000  | 0.000000 |
-
-
 ### 4.4 Gene and transcript expression matrices of samples
 We will make combine gene and transcript count for samples and perform normalization through Trinity toolkit script abundance_estimates_to_matrix.pl. First we list genes/isofroms files through unix command
 ```
@@ -230,17 +184,14 @@ Essential Parameters:
 
 --est_method: RSEM|eXpress|kallisto|salmon (For exercise only RSEM and salmon)
 
---gene_trans_map: generated during mapping step with extension ".gene_trans_map"
-
 
 ```
-$TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM \
-Nrep1.genes.results Nrep2.genes.results Nrep3.genes.results Trep1.genes.results Trep2.genes.results Trep3.genes.results --gene_trans_map Trinity.fasta.gene_trans_map
+$TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM NR1.isoforms.results NR2.isoforms.results NR3.isoforms.results TR1.isoforms.results TR2.isoforms.results TR3.isoforms.results --out_prefix Isoforms
 ```
 
 Output: Script generate two output files
 
-Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
+Raw Count: RSEM.genes.counts.matrix/RSEM.isoforms.counts.matrix
 
 
 | Transcripts  | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
@@ -258,7 +209,7 @@ Raw Count: RSEM.gene.counts.matrix/RSEM.isoforms.counts.matrix
 
 
 
-Normalized Count Matrix: RSEM.gene.TMM.EXPR.matrix/RSEM.isoforms.TMM.EXPR.matrix 
+Normalized Count Matrix: Genes.gene.TMM.EXPR.matrix/Isoforms.isoforms.TMM.EXPR.matrix 
 
 
 | Transcripts | Nrep1  | Nrep2  | Nrep3  | Trep1  | Trep2  | Trep3 |
@@ -282,7 +233,7 @@ RNA sequence generation is chain of steps. So, it is very important to examine a
 
 Run PtR script to compare your biological replicates of samples:
 ```
-$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m matrix.counts.matrix -s samples.txt  --log2 --compare_replicates 
+$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s samples.txt  --log2 --compare_replicates 
 ```
 Output: Script will generate one pdf report for each of our sample. View each of these pdf-formatted reports in your browser or terminal. Each sample file contains: Sum of mapped fragment/replicates, Pairwise scatter plot of log2(read counts)/transcript, Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) and Pearson correlation between replicates
 
@@ -295,14 +246,14 @@ $ gnome-open Tumor.rep_compare.pdf
 PtR script generate a replicate correlation plot which contains all replicates across all samples:
 
 ```
-$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m matrix.counts.matrix -s samples.txt --log2 --sample_cor_matrix
+$TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s samples.txt --log2 --sample_cor_matrix
 
 ```
 
 ### 5.3 Comparing samples through PCA
 
 ```
- $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m matrix.counts.matrix -s samples.txt --log2 --CPM --prin_comp 3
+ $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s samples.txt --log2 --CPM --prin_comp 3
 ```
 
 Make your own interpretation for replicate evaluation through all the generated results.
@@ -318,7 +269,7 @@ Input:
 --matrix: Raw count matrix
 --samples_file: Name of sample files
 
-$TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl --method DESeq2 --matrix RSEM.isoform.counts.matrix --samples_file samples.txt 
+$TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl --method DESeq2 --matrix Isoforms.counts.matrix --samples_file samples.txt 
 
 ```
 
@@ -328,13 +279,13 @@ The output DE analysis can be found in the output directory you specified (Defau
 ```
 cd Folder_name
 ls 
-RSEM.gene.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results.MA_n_Volcano.pdf
-RSEM.gene.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results    
+Isoforms.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results.MA_n_Volcano.pdf
+Isoforms.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results    
 ```
 Next step in analyzing differential expression is to extract most differentially expressed transcripts with significant FDR and fold-change parameters and cluster the transcripts according to their patterns of differential expression across the samples. 
 
 ```
-$TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../RSEM.isoform.TMM.EXPR.matrix --samples ../samples.txt 
+$TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl --matrix ../Isoforms.TMM.EXPR.matrix --samples ../samples.txt 
 ```
 
 **Exercise:**
@@ -343,8 +294,8 @@ Generate list of differentially expressed gene at log2foldchange 2 and p-value c
 
 1) Abundance estimation by RSEM, TMM cross_sample_norm and DESeq2
 2) Abundance estimation by RSEM, UpperQuartile cross_sample_norm and DESeq2
-3) Abundance estimation by Salmon, TMM cross_sample_norm and DESeq2
-4) Abundance estimation by Salmon, UpperQuartile cross_sample_norm and DESeq2
+3) Abundance estimation by RSEM, TMM cross_sample_norm and edgeR
+4) Abundance estimation by RSEM, UpperQuartile cross_sample_norm and edgeR
 
 
 **Bibliography**
