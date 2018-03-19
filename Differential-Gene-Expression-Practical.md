@@ -17,6 +17,9 @@ Pair end Illumina data for exercise can be download from here:
 [Download](http://genomedata.org/rnaseq-tutorial/practical.tar)
 (CB:rnaseq-tutorial)
 
+
+
+
 ## 1. RNAseq data download
 Download the input data to your tutorial working directory by using following unix commands
 
@@ -77,6 +80,16 @@ Make a transcriptome assembly through extracted illumina reads
 ## 4. Transcript abundance estimation
 
 For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon). Good thing is that Trinity comes with a script to facilitate running your choice tools to quantify transcript abundance.
+
+If you don't get executable in path, export the path of bowtie2, RSEM and Salmon
+
+export PATH=$PATH:/home/training/data/bowtie2-2.3.4.1-linux-x86_64/
+
+export PATH=$PATH:/home/training/data/RSEM-1.3.0/
+
+export PATH=$PATH:/home/training/data/software/Salmon-latest_linux_x86_64/bin/
+
+
 
 ### 4.1 Copy Trinity assembly and gene-transcript mapping file from Day07 folder
 ```
