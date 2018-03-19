@@ -181,7 +181,7 @@ eft $file$tail1 --right $file$tail2 --thread 2 --output_dir $file; done;
 
 Mapping of all fastq files will take time. But, we can get the rest of the files from the pre-computed example data
      
-       cp ~/share/Day07/RSEM/*
+       cp /home/training/data/share/Day07/RSEM/*.results ./
 
 Before moving further, we will change name of gene count files
 ```
