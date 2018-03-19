@@ -66,7 +66,8 @@ It can be difficult when you have large number of files for processing.
     fastqc *.fastq.gz
 ```
 
-## 3. De novo assembly through Trinity (Optional exercise: transcriptiome assembly is available in exercise folder)
+## 3. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
+
 Trinity is one of the RNASeq assembler; designed specifically for transcriptome assembly. Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly,applied sequentially to process large volumes of RNAseq reads. Trinity assembles a transcriptome by first extending individual RNA-seq reads into longer contigs, building many de Bruijn graphs from these contigs, and then deriving all the splicing-isoform-representing paths in each graph. One of the good things about the Trinity toolkit is that it allows post assembly analysis i.e. assembly evaluation, quantification and differential expression analysis. Trinity latest version can be found [here](https://github.com/trinityrnaseq/trinityrnaseq/releases)
 
 Make a transcriptome assembly through extracted illumina reads
