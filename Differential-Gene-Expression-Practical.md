@@ -84,11 +84,11 @@ For transcriptome abundance estimation, Trinity include alignment-based methods 
 
 If you don't get executable in path, export the path of bowtie2, RSEM and Salmon
 
-export PATH=$PATH:/home/training/data/bowtie2-2.3.4.1-linux-x86_64/
+export PATH=$PATH:~/share/Day06/bowtie2-2.3.4.1-linux-x86_64/
 
-export PATH=$PATH:/home/training/data/RSEM-1.3.0/
+export PATH=$PATH:~/share/Day06//RSEM-1.3.0/
 
-export PATH=$PATH:/home/training/data/software/Salmon-latest_linux_x86_64/bin/
+export PATH=$PATH::~/share/Day06/Salmon-latest_linux_x86_64/bin/
 
 
 
