@@ -93,8 +93,8 @@ export PATH=$PATH:/home/training/data/software/Salmon-latest_linux_x86_64/bin/
 
 ### 4.1 Copy Trinity assembly and gene-transcript mapping file from Day07 folder
 ```
-     cp ~/share/Day07/Trinity.fasta.gene_trans_map ./
-     cp ~/share/Day07/Trinity.fasta ./
+     cp ~/share/Day07/Trinity.fasta* ./
+   
 ```
 
 Prepare a tab-delimited text file indicating biological replicate and file relationships i.e. samples.txt
