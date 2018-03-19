@@ -133,6 +133,12 @@ Single-end
 --est_method:
 alignment_based:  RSEM|eXpress       
 alignment_free: kallisto|salmon
+
+
+you can explore other options of script through --help
+
+$TRINITY_HOME/util/align_and_estimate_abundance.pl --help
+
 ```
 **Abundance estimation using RSEM:**
 RSEM uses strategy of expectation maximization to assign reads according to maximum likelihood estimates. The script will use Bowtie aligner to align reads, and RSEM will estimate expression values for each transcripts individually for each replicate. 
