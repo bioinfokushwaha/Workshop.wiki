@@ -7,6 +7,7 @@
 * Identifying differentially expressed (DE) transcripts
 
 
+
 ### About the Tutorial
 This tutorial is based on Trinity toolkit script and programs along with other software and tools. For the exercise, 
 a small part of original dataset have been used. So, participants have the opportunity to complete an assembly without using whole dataset. But, already QC and de novo assembly have been performed for exercise to save time. 
@@ -262,6 +263,17 @@ $ xdg-open Tumor.rep_compare.pdf
 OR 
 $ gnome-open Tumor.rep_compare.pdf
 ```
+### Result:1. Sum of fragments of replicates
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/CountSum.png]]
+
+### Result:2. MA plots of replicates
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/MARep.png]]
+
+### Result:3. Clustering of replicates
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/Clustering.png]]
+
+
+
 ### 5.2 Compare your replicates across all samples
 PtR script generate a replicate correlation plot which contains all replicates across all samples:
 
@@ -270,11 +282,17 @@ $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s s
 
 ```
 
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/Culstering_Sample.png]]
+
+
 ### 5.3 Comparing samples through PCA
 
 ```
  $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s samples.txt --log2 --CPM --prin_comp 3
 ```
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/PCARep.png]]
+
 
 Make your own interpretation for replicate evaluation through all the generated results.
 
@@ -302,6 +320,10 @@ ls
 Isoforms.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results.MA_n_Volcano.pdf
 Isoforms.counts.matrix.Normal_vs_Tumor.DESeq2.DE_results    
 ```
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/DEMA.png]]
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/DEVolcano.png]]
+
 Next step in analyzing differential expression is to extract most differentially expressed transcripts with significant FDR and fold-change parameters and cluster the transcripts according to their patterns of differential expression across the samples. 
 
 ```
