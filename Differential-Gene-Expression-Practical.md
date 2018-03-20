@@ -103,12 +103,12 @@ Prepare a tab-delimited text file indicating biological replicate and file relat
 
 |Condition|Replicate|FR|RR|
 |---|---|---|---|
-|Normal|NR1|NR1_r1.fastq.gz|NR1_r2.fastq.gz|
-|Normal|NR2|NR2_r1.fastq.gz|NR2_r2.fastq.gz|
-|Normal|NR3|NR3_r1.fastq.gz|NR3_r2.fastq.gz|
-|Tumor|TR1|TR1_r1.fastq.gz|TR1_r2.fastq.gz|
-|Tumor|TR2|TR2_r1.fastq.gz|TR2_r2.fastq.gz|
-|Tumor|TR3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
+|Normal|Nrep1|NR1_r1.fastq.gz|NR1_r2.fastq.gz|
+|Normal|Nrep2|NR2_r1.fastq.gz|NR2_r2.fastq.gz|
+|Normal|Nrep3|NR3_r1.fastq.gz|NR3_r2.fastq.gz|
+|Tumor|Trep1|TR1_r1.fastq.gz|TR1_r2.fastq.gz|
+|Tumor|Trep2|TR2_r1.fastq.gz|TR2_r2.fastq.gz|
+|Tumor|Trep3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
 
 ### 4.2 Prepare reference for alignment and read count
 ```
@@ -249,6 +249,15 @@ Normalized Count Matrix: Genes.gene.TMM.EXPR.matrix/Isoforms.isoforms.TMM.EXPR.m
 ## 5. Evaluation of biological replicates of samples
 
 RNA sequence generation is chain of steps. So, it is very important to examine any confounding issues caused in whole process. Conceptually, replicates should be more similar to each other than different replicate of other samples because we assuming that the signal in the data is more stronger than noise. Trinity facilitate evaluation of replicate through 'PtR' script which generate various charts and plots based on a matrix input file in pdf format.
+
+### Install qvalue pacakge
+
+```
+Go to terminal; type R + Enter
+Now run below given command to install package
+source("https://bioconductor.org/biocLite.R")
+biocLite("qvalue")
+```
 
 ### 5.1 Compare your replicates within sample
 
