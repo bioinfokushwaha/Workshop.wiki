@@ -256,20 +256,20 @@ Run PtR script to compare your biological replicates of samples:
 ```
 $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s samples.txt  --log2 --compare_replicates 
 ```
-Output: Script will generate one pdf report for each of our sample. View each of these pdf-formatted reports in your browser or terminal. Each sample file contains: Sum of mapped fragment/replicates, Pairwise scatter plot of log2(read counts)/transcript, Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) and Pearson correlation between replicates
+Output: Script will generate one pdf report for each of our sample. View each of these pdf-formatted reports in your browser or terminal. 
 
 ```
 $ xdg-open Tumor.rep_compare.pdf 
 OR 
 $ gnome-open Tumor.rep_compare.pdf
 ```
-### Result:1. Sum of fragments of replicates
+### Result:1. Sum of fragments of replicates: A plot showing the sum of mapped fragments
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/CountSum.png]]
 
-### Result:2. MA plots of replicates
+### Result:2. MA plots of replicates:Pairwise MA plots (x-axis: mean log(CPM), y-axis log(fold_change))
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/MARep.png]]
 
-### Result:3. Clustering of replicates
+### Result:3. Clustering of replicates:Clustering and heatmap by Pearson correlation score
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/Clustering.png]]
 
 
@@ -284,6 +284,7 @@ $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s s
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/Culstering_Sample.png]]
 
+As we can see in the image, the replicates are more highly correlated within samples than between samples.
 
 ### 5.3 Comparing samples through PCA
 
@@ -293,8 +294,8 @@ $TRINITY_HOME/Analysis/DifferentialExpression/PtR -m Isoforms.counts.matrix -s s
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/PCARep.png]]
 
+In this PCA image of sampling, the replicates cluster tightly according to sample type, which is very reassuring.
 
-Make your own interpretation for replicate evaluation through all the generated results.
 
 
 ## 6. Differential Gene Expression Analysis
