@@ -52,14 +52,14 @@ May be, it is better to change file name for convenience
     mv hcc1395_tumor_rep3_r2.fastq.gz TR3_r2.fastq.gz
 ```
 It can be difficult when you have large number of files for processing.
-
+```
    #!/bin/bash
    mkdir Raw
    for f in Data/*.fastq.gz
    do  file=`echo ${f}|sed 's/Data\///;s/hcc1395_//;s/normal_/N/;s/rep/R/;s/tumor_/T/'|tr "\n" " "`;
    mv ${f} Raw/${file} ;
    done;
-
+```
 ## 2. Quality assessment and control (Optional exercise: not needed for exercise)
 
    Run FastQC on your fastq files before and after trimming:
