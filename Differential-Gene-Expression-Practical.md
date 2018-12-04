@@ -53,11 +53,12 @@ May be, it is better to change file name for convenience
 ```
 It can be difficult when you have large number of files for processing.
 
-    #!/bin/bash
-    for f in *.fastq.gz
-    do  file=`echo ${f}|sed 's/hcc1395_//;s/normal_/N/;s/rep/R/;s/tumor_/T/'|tr "\n" " "`;
-    mv ${f} ${file} ;
-    done;
+   #!/bin/bash
+   mkdir Raw
+   for f in Data/*.fastq.gz
+   do  file=`echo ${f}|sed 's/Data\///;s/hcc1395_//;s/normal_/N/;s/rep/R/;s/tumor_/T/'|tr "\n" " "`;
+   mv ${f} Raw/${file} ;
+   done;
 
 ## 2. Quality assessment and control (Optional exercise: not needed for exercise)
 
