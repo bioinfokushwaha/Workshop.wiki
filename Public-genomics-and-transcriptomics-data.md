@@ -73,3 +73,7 @@ Press and continues ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload9.png]]
 
+
+Check details once again in summary overview page.
+
+### **** Please don't submit and delete submission at the end of exercise ****
