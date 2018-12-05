@@ -1,0 +1,34 @@
+# Public genomics and transcriptomics data
+
+Ocean of NGS data are available on www. Before performing any experiment, explore different repositories for your own purpose.
+
+**Sequence Read Archive from NCBI:** stores raw data files in sra format, which FASTQC does not accept. 
+
+**ENA from EBI :** stores raw data files in fastq format.
+
+**Gene Expression Omnibus from NCBI:** stores processed data files from gene-expression related experiments: RNA-Seq, ChIP-Seq.
+
+**ArrayExpress from EBI :** stores processed data files from gene-expression related experiments: RNA-Seq, ChIP-Seq.
+
+
+
+####  Exercise 1a: Downloading a data set From EBI 
+1. Go to [EBI](https://www.ebi.ac.uk/)
+2. Type SRR074262 in the search box
+3. Click Search
+4. Click the SRA ID on the results page that leads to the actual data of the run
+5. To download the data in fastq format scroll to the table at the bottom of the page
+6. Click the link in the Fastq files (ftp) column:
+
+#### Exercise 1b: Downloading a data set From NCBI 
+1. Go to NCBI
+2. Select SRA database and Type SRR074262 in the search box
+3. Click Search and click download database
+OR download
+4. wget ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/SRR/SRR074/SRR074262/SRR074262.sra
+
+### Exercise 2 : Fastq file extraction from SRA file
+
+fastq-dump --split-3  SRR074262.sra 
+
+Observation: write down the difference between NCBI and EBI data
