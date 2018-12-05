@@ -1,4 +1,4 @@
-****Ocean of NGS data is available on www. Before performing any experiment, explore different repositories for your own purpose.
+Ocean of NGS data is available on www. Before performing any experiment, explore different repositories for your own purpose.
 
 **Sequence Read Archive from NCBI:** stores raw data files in sra format, which FASTQC does not accept. 
 
