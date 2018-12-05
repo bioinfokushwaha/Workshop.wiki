@@ -52,7 +52,7 @@ May be, it is better to change file name for convenience
     mv hcc1395_tumor_rep3_r1.fastq.gz TR3_r1.fastq.gz
     mv hcc1395_tumor_rep3_r2.fastq.gz TR3_r2.fastq.gz
 ```
-It can be difficult when you have large number of files for processing. So it is better to make a script for reproducible work
+It can be difficult when you have large number of files for processing. So it is better to make a script for reproducible work: Rename.sh
 ```
    #!/bin/bash
    mkdir Raw
@@ -66,38 +66,52 @@ It can be difficult when you have large number of files for processing. So it is
 ```
 ## 2. Quality assessment and control (Optional exercise: not needed for exercise)
 
-   Run FastQC on your fastq files before and after trimming: Before choose ur nice number and stick with this number for whole workshop
+Run FastQC on your fastq files before and after trimming: Before choose ur nice number and stick with this number for whole workshop
 
 ``` 
-    mkdir -p FastQC/FastQC_Raw
-    nice -n 0 find Raw -name '*.gz' | xargs fastqc -o FastQC/FastQC_Raw/ -t 1
-    ls FastQC/FastQC_Raw
+mkdir -p FastQC/FastQC_Raw
+nice -n 0 find Raw -name '*.gz' | xargs fastqc -o FastQC/FastQC_Raw/ -t 1
+ls FastQC/FastQC_Raw
 
 ```
-   Trimmomatic will be used for read trimming and quality control: stick with your nice number 
+Trimmomatic will be used for read trimming and quality control: stick with your nice number 
 
 ```
+# Creating new folder for trimming files
 mkdir Trim
-nice -n find Raw/ -name "*.gz"|grep "_r1"|sort|while read READ_FW; do FILEBASE=$(basename "${READ_FW%.gz}"); Sample=$(echo $FILEBASE|sed 's/_.*//' ); echo $READ_FW $FILEBASE $Sample; \
-java -jar /bioinfo/Trimmomatic-0.38/trimmomatic-0.38.jar PE -phred33 Raw/$Sample"_r1.fastq.gz" Raw/$Sample"_r2.fastq.gz" Trim/$Sample"_PE_R1.fq" Trim/$Sample"_SE_R1.fq" Trim/$Sample"_PE_R2.fq" Trim/$Sample"_SE_R2.fq"  \
-ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36; done 
 
+# Runing trimming on reads
+nice -n 0 find Raw/ -name "*.gz"|grep "_r1"|sort|while read READ_FW; do FILEBASE=$(basename "${READ_FW%.gz}"); Sample=$(echo $FILEBASE|sed 's/_.*//' ); echo $READ_FW $FILEBASE $Sample; \
+java -jar /bioinfo/Trimmomatic-0.38/trimmomatic-0.38.jar PE -phred33 Raw/$Sample"_r1.fastq.gz" Raw/$Sample"_r2.fastq.gz" Trim/$Sample"_PE_R1.fq" Trim/$Sample"_SE_R1.fq" Trim/$Sample"_PE_R2.fq" Trim/$Sample"_SE_R2.fq"  \
+ILLUMINACLIP:/bioinfo/Trimmomatic-0.38/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36; done 
+
+# Remove single end reads after trimming from Trim folder
+rm Trim/*SE* 
+
+# Runing fastqc on trim reads
 mkdir -p FastQC/FastQC_Trim
-nice -n 0 find Trim -name '*.gz' | xargs fastqc -o FastQC/FastQC_Trim/ -t 1
+nice -n 0 find Trim -name '*.fq' |xargs fastqc -o FastQC/FastQC_Trim/ -t 1
 ls FastQC/FastQC_Trim
 
 ```
-Note: it is recommend to make bash script for QA and QC for reproducible work
 
 
-## 3. QA and QC comparison through multiQC tool
+## 3. Compilation of QA and QC report through multiQC tool
+```
 mkdir -p MultiQC/MultiQC_Raw
 mkdir -p MultiQC/MultiQC_Trim
 
 multiqc FastQC/FastQC_Raw/ -o MultiQC/MultiQC_Raw
 multiqc FastQC/FastQC_Trim/ -o MultiQC/MultiQC_Trim/
 
-Note: make a brief report for QC analysis 
+## Copy ur multiqc raw and trim files from remote server to ur desktop
+1. Through scp command
+2. Through filezilla 
+
+Assignment: make a brief summary report for your performed QC analysis 
+Note: it is recommend to make bash script for QA and QC for reproducible work: QC.sh
+```
+
 
 ## 4. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
 
