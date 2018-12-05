@@ -60,6 +60,9 @@ It can be difficult when you have large number of files for processing. So it is
    do  file=`echo ${f}|sed 's/Data\///;s/hcc1395_//;s/normal_/N/;s/rep/R/;s/tumor_/T/'|tr "\n" " "`;
    mv ${f} Raw/${file} ;
    done;
+   ## Deleting two replicate to reduce computational time. But complete results are already computed
+   rm Raw/NR3* Raw/NR2* Raw/TR3* Raw/TR2*;
+
 ```
 ## 2. Quality assessment and control (Optional exercise: not needed for exercise)
 
@@ -75,17 +78,28 @@ It can be difficult when you have large number of files for processing. So it is
 
 ```
 mkdir Trim
-nice -n find Raw/ -name "*.gz"|grep "_r1"|sort|while read READ_FW; do FILEBASE=$(basename "${READ_FW%.gz}"); Sample=$(echo $FILEBASE|sed 's/_.*//' ); echo $READ_FW $FILEBASE $Sample; java -jar /bioinfo/Trimmomatic-0.38/trimmomatic-0.38.jar PE -phred33 Raw/$Sample"_r1.fastq.gz" Raw/$Sample"_r2.fastq.gz" Trim/$Sample"_PE_R1.fq" Trim/$Sample"_SE_R1.fq" Trim/$Sample"_PE_R2.fq" Trim/$Sample"_SE_R2.fq" ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36; done 
+nice -n find Raw/ -name "*.gz"|grep "_r1"|sort|while read READ_FW; do FILEBASE=$(basename "${READ_FW%.gz}"); Sample=$(echo $FILEBASE|sed 's/_.*//' ); echo $READ_FW $FILEBASE $Sample; \
+java -jar /bioinfo/Trimmomatic-0.38/trimmomatic-0.38.jar PE -phred33 Raw/$Sample"_r1.fastq.gz" Raw/$Sample"_r2.fastq.gz" Trim/$Sample"_PE_R1.fq" Trim/$Sample"_SE_R1.fq" Trim/$Sample"_PE_R2.fq" Trim/$Sample"_SE_R2.fq"  \
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36; done 
 
-    mkdir -p FastQC/FastQC_Trim
-    nice -n 0 find Trim -name '*.gz' | xargs fastqc -o FastQC/FastQC_Trim/ -t 1
-    ls FastQC/FastQC_Trim
+mkdir -p FastQC/FastQC_Trim
+nice -n 0 find Trim -name '*.gz' | xargs fastqc -o FastQC/FastQC_Trim/ -t 1
+ls FastQC/FastQC_Trim
 
 ```
+Note: it is recommend to make bash script for QA and QC for reproducible work
 
 
+## 3. QA and QC comparison through multiQC tool
+mkdir -p MultiQC/MultiQC_Raw
+mkdir -p MultiQC/MultiQC_Trim
 
-## 3. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
+multiqc FastQC/FastQC_Raw/ -o MultiQC/MultiQC_Raw
+multiqc FastQC/FastQC_Trim/ -o MultiQC/MultiQC_Trim/
+
+Note: make a brief report for QC analysis 
+
+## 4. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
 
 Trinity is one of the RNASeq assembler; designed specifically for transcriptome assembly. Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly,applied sequentially to process large volumes of RNAseq reads. Trinity assembles a transcriptome by first extending individual RNA-seq reads into longer contigs, building many de Bruijn graphs from these contigs, and then deriving all the splicing-isoform-representing paths in each graph. One of the good things about the Trinity toolkit is that it allows post assembly analysis i.e. assembly evaluation, quantification and differential expression analysis. Trinity latest version can be found [here](https://github.com/trinityrnaseq/trinityrnaseq/releases)
 
