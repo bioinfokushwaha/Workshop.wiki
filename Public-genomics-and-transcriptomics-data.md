@@ -1,6 +1,4 @@
-# Public genomics and transcriptomics data
-
-Ocean of NGS data are available on www. Before performing any experiment, explore different repositories for your own purpose.
+Ocean of NGS data is available on www. Before performing any experiment, explore different repositories for your own purpose.
 
 **Sequence Read Archive from NCBI:** stores raw data files in sra format, which FASTQC does not accept. 
 
@@ -10,7 +8,7 @@ Ocean of NGS data are available on www. Before performing any experiment, explor
 
 **ArrayExpress from EBI :** stores processed data files from gene-expression related experiments: RNA-Seq, ChIP-Seq.
 
-
+## Download NGS dataset from wwww 
 
 ####  Exercise 1a: Downloading a data set From EBI 
 1. Go to [EBI](https://www.ebi.ac.uk/)
@@ -32,3 +30,15 @@ OR download
 fastq-dump --split-3  SRR074262.sra 
 
 Observation: write down the difference between NCBI and EBI data
+
+
+## Upload NGS dataset from wwww 
+
+**Sequence Read Archive of NCBI:** upload raw fastq files into NCBI 
+**ENA from EBI :** upload raw fastq files into ENA.
+
+### Uploading of Raw fastq files into NCBI SRA
+1. Create account in [ NCBI ](https://www.ncbi.nlm.nih.gov/account/?back_url=https%3A%2F%2Fwww.ncbi.nlm.nih.gov%2F) and get in ncbi account.
+2. click [submit](https://www.ncbi.nlm.nih.gov/) on ncbi home page 
+3. Select SRA and press GO
+4. Click on New submission
