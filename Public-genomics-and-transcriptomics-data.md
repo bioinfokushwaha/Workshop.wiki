@@ -45,35 +45,35 @@ Observation: write down the difference between NCBI and EBI data
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload1.png]]
 
-Press and continues ....... Next
+Press continue ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload2.png]]
 
-Press and continues ....... Next
+Press continue ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload3.png]]
 
-Press and continues ....... Next
+Press continue ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload4.png]]
 
-Press and continues ....... Next
+Press continue ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload5.png]]
 
-Press and continues ....... Next
+Press continue ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload6.png]]
 
-Press and continues ....... Next
+Press continue ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload7.png]]
 
-Press and continues ....... Next
+Press continue ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload9.png]]
 
 
 Check details once again in summary overview page.
 
-### **** Please don't submit and delete submission at the end of exercise ****
+### **** Please don't submit and delete the submission project at the end of exercise ****
