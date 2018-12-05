@@ -42,3 +42,17 @@ Observation: write down the difference between NCBI and EBI data
 2. click [submit](https://www.ncbi.nlm.nih.gov/) on ncbi home page 
 3. Select SRA and press GO
 4. Click on New submission
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload1.png]]
+
+Press and continues ....... Next
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload2.png]]
+
+Press and continues ....... Next
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload3.png]]
+
+Press and continues ....... Next
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload4.png]]
