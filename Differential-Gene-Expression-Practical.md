@@ -25,7 +25,7 @@ Pair end Illumina data for exercise can be download from here:
 Download the input data to your tutorial working directory by using following unix commands
 
 ```
-$ mkdir $HOME/RNAseq && cd $HOME/RNASeq && mkdir Data && cd Data
+$ mkdir RNAseq && cd RNAseq && mkdir Data && cd Data 
 $ wget http://genomedata.org/rnaseq-tutorial/practical.tar
 ```
 
