@@ -34,6 +34,7 @@ Unpack the downloaded data. You will have 6 sets (12 files) of paired end fastq 
 ```
 $ tar -xvf practical.tar
 $ ls
+$cd ..
 ```
 
 May be, it is better to change file name for convenience
@@ -51,7 +52,7 @@ May be, it is better to change file name for convenience
     mv hcc1395_tumor_rep3_r1.fastq.gz TR3_r1.fastq.gz
     mv hcc1395_tumor_rep3_r2.fastq.gz TR3_r2.fastq.gz
 ```
-It can be difficult when you have large number of files for processing.
+It can be difficult when you have large number of files for processing. So it is better to make a script for reproducible work
 ```
    #!/bin/bash
    mkdir Raw
@@ -62,10 +63,10 @@ It can be difficult when you have large number of files for processing.
 ```
 ## 2. Quality assessment and control (Optional exercise: not needed for exercise)
 
-   Run FastQC on your fastq files before and after trimming:
+   Run FastQC on your fastq files before and after trimming: Before choose ur nice number and stick with this number for whole workshop
 
-```
-    fastqc *.fastq.gz
+``` mkdir -p FastQC/FastQC_Raw
+    nice -n 0 find Raw -name '*.gz' | xargs fastqc -o FastQC/FastQC_Raw/ -t 1
 ```
 
 ## 3. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
