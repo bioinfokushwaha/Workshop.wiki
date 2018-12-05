@@ -18,9 +18,6 @@ Pair end Illumina data for exercise can be download from here:
 [Download](http://genomedata.org/rnaseq-tutorial/practical.tar)
 (CB:rnaseq-tutorial)
 
-
-
-
 ## 1. RNAseq data download
 Download the input data to your tutorial working directory by using following unix commands
 
@@ -28,7 +25,6 @@ Download the input data to your tutorial working directory by using following un
 $ mkdir RNAseq && cd RNAseq && mkdir Data && cd Data 
 $ wget http://genomedata.org/rnaseq-tutorial/practical.tar
 ```
-
 Unpack the downloaded data. You will have 6 sets (12 files) of paired end fastq files in fastq format.
 
 ```
@@ -95,7 +91,6 @@ ls FastQC/FastQC_Trim
 
 ```
 
-
 ## 3. Compilation of QA and QC report through multiQC tool
 ```
 mkdir -p MultiQC/MultiQC_Raw
@@ -112,17 +107,26 @@ Assignment: make a brief summary report for your performed QC analysis
 Note: it is recommend to make bash script for QA and QC for reproducible work: QC.sh
 ```
 
-
 ## 4. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
 
 Trinity is one of the RNASeq assembler; designed specifically for transcriptome assembly. Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly,applied sequentially to process large volumes of RNAseq reads. Trinity assembles a transcriptome by first extending individual RNA-seq reads into longer contigs, building many de Bruijn graphs from these contigs, and then deriving all the splicing-isoform-representing paths in each graph. One of the good things about the Trinity toolkit is that it allows post assembly analysis i.e. assembly evaluation, quantification and differential expression analysis. Trinity latest version can be found [here](https://github.com/trinityrnaseq/trinityrnaseq/releases)
 
 Make a transcriptome assembly through extracted illumina reads
 ```
-	Trinity --seqType fq --left \
-	--left NR1_r1.fastq.gz,NR2_r1.fastq.gz,NR3_r1.fastq.gz,TR1_r1.fastq.gz,TR2_r1.fastq.gz,TR3_r1.fastq.gz \
-	--right NR1_r2.fastq.gz,NR2_r2.fastq.gz,NR3_r2.fastq.gz,TR1_r2.fastq.gz,TR2_r2.fastq.gz,TR3_r2.fastq.gz \
-	--CPU 16 --max_memory 100G --full_cleanup
+
+nice -n 0 $TRINITY_HOME/Trinity --seqType fq \
+--left Trim/NR1_PE_R1.fq Trim/NR1_PE_R2.fq Trim/NR2_PE_R1.fq Trim/NR3_PE_R1.fq Trim/TR1_PE_R1.fq Trim/TR1_PE_R2.fq Trim/TR2_PE_R1.fq Trim/TR3_PE_R1.fq \
+--right Trim/NR1_PE_R2.fq Trim/NR2_PE_R1.fq Trim/NR2_PE_R2.fq Trim/NR3_PE_R2.fq Trim/TR1_PE_R2.fq Trim/TR2_PE_R1.fq Trim/TR2_PE_R2.fq Trim/TR3_PE_R2.fq \
+--CPU 2 --max_memory 10G --full_cleanup
+
+OR
+cat Trim/*PE_R1.fq >Left.fq
+cat Trim/*PE_R2.fq >Right.fq
+nice -n 0 $TRINITY_HOME/Trinity --seqType fq --CPU 2 --max_memory 10G --full_cleanup
+
+Note: In this tutorial, we will use only one replicate of normal and tumour tissues (NR1 and TR1) with CPU=1 and --max_memory 2G.
+Please remember your nice number and stick with this before submission of job
+
 ```
 
 ## 4. Transcript abundance estimation
