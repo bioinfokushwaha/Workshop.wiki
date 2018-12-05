@@ -68,8 +68,22 @@ It can be difficult when you have large number of files for processing. So it is
 ``` 
     mkdir -p FastQC/FastQC_Raw
     nice -n 0 find Raw -name '*.gz' | xargs fastqc -o FastQC/FastQC_Raw/ -t 1
+    ls FastQC/FastQC_Raw
 
 ```
+   Trimmomatic will be used for read trimming and quality control: stick with your nice number 
+
+```
+mkdir Trim
+nice -n find Raw/ -name "*.gz"|grep "_r1"|sort|while read READ_FW; do FILEBASE=$(basename "${READ_FW%.gz}"); Sample=$(echo $FILEBASE|sed 's/_.*//' ); echo $READ_FW $FILEBASE $Sample; java -jar /bioinfo/Trimmomatic-0.38/trimmomatic-0.38.jar PE -phred33 Raw/$Sample"_r1.fastq.gz" Raw/$Sample"_r2.fastq.gz" Trim/$Sample"_PE_R1.fq" Trim/$Sample"_SE_R1.fq" Trim/$Sample"_PE_R2.fq" Trim/$Sample"_SE_R2.fq" ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36; done 
+
+    mkdir -p FastQC/FastQC_Trim
+    nice -n 0 find Trim -name '*.gz' | xargs fastqc -o FastQC/FastQC_Trim/ -t 1
+    ls FastQC/FastQC_Trim
+
+```
+
+
 
 ## 3. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
 
