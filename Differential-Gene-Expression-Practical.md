@@ -129,23 +129,21 @@ Please remember your nice number and stick with this before submission of job
 
 ```
 
-## 4. Transcript abundance estimation
+## 5. Transcript abundance estimation
 
 For transcriptome abundance estimation, Trinity include alignment-based methods (reads aligned to the transcript assembly i.e. RSEM and eXpress) and alignment-free methods ( k-mer based abundances i.e.kallisto and salmon). Good thing is that Trinity comes with a script to facilitate running your choice tools to quantify transcript abundance.
 
-If you don't get executable in path, export the path of bowtie2, RSEM and Salmon
+If you don't get executable in path, export the path of bowtie2, RSEM, kallisto and Salmon
 
-export PATH=$PATH:~/share/Day06/bowtie2-2.3.4.1-linux-x86_64/
-
-export PATH=$PATH:~/share/Day06//RSEM-1.3.0/
-
-export PATH=$PATH:~/share/Day06/Salmon-latest_linux_x86_64/bin/
-
+export PATH=$PATH:/bioinfo/bowtie2-2.3.4.3-linux-x86_64/
+export PATH=$PATH:/bioinfo/RSEM-1.3.1/
+export PATH=$PATH:/bioinfo/salmon-0.11.3-linux_x86_64/bin/
+export PATH=$PATH:/bioinfo/kallisto_linux-v0.45.0/
 
 
-### 4.1 Copy Trinity assembly and gene-transcript mapping file from Day07 folder
+### 5.1 Copy Trinity assembly and gene-transcript mapping file from Day5 folder
 ```
-     cp ~/share/Day07/Trinity.fasta* ./
+     cp ~/Workshop/Day5/Trinity.fasta* ./
    
 ```
 
@@ -160,7 +158,9 @@ Prepare a tab-delimited text file indicating biological replicate and file relat
 |Tumor|Trep2|TR2_r1.fastq.gz|TR2_r2.fastq.gz|
 |Tumor|Trep3|TR3_r1.fastq.gz|TR3_r2.fastq.gz|
 
-### 4.2 Prepare reference for alignment and read count
+Note: In this tutorial, one replicate only.
+
+### 5.2 Prepare reference for alignment and read count
 ```
 	$TRINITY_HOME/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta \
 	--est_method RSEM --aln_method bowtie2 --trinity_mode --prep_reference --out_dir ./
