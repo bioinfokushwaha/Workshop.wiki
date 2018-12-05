@@ -56,3 +56,20 @@ Press and continues ....... Next
 Press and continues ....... Next
 
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload4.png]]
+
+Press and continues ....... Next
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload5.png]]
+
+Press and continues ....... Next
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload6.png]]
+
+Press and continues ....... Next
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload7.png]]
+
+Press and continues ....... Next
+
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/upload9.png]]
+
