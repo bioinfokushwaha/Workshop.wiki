@@ -65,8 +65,10 @@ It can be difficult when you have large number of files for processing. So it is
 
    Run FastQC on your fastq files before and after trimming: Before choose ur nice number and stick with this number for whole workshop
 
-``` mkdir -p FastQC/FastQC_Raw
+``` 
+    mkdir -p FastQC/FastQC_Raw
     nice -n 0 find Raw -name '*.gz' | xargs fastqc -o FastQC/FastQC_Raw/ -t 1
+
 ```
 
 ## 3. De novo assembly through Trinity (Optional exercise: Not needed for exercise)
