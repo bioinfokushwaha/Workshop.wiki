@@ -83,5 +83,6 @@ htseq-count ../RSEM/Pk24.genome.bam ../Day4/Genome/PhyKer_genomic.gtf -f bam -m 
 [htseq vs featureCount](http://bioinformatics.cvr.ac.uk/blog/featurecounts-or-htseq-count/)
 ## Exercise
 Compare htseq and featureCount results
+
 Hint: Take read count >1 and extract the genes and gene counts
 
