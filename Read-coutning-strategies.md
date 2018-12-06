@@ -71,13 +71,16 @@ Another design choice made with the downstream application of differential expre
 
 [counting rule](https://bioweb.pasteur.fr/docs/modules/HTSeq/0.5.3p9/count.html)
 
+```
 #Abundance estimation by htseq
+
 mkdir Htseq && cd Htseq
+
 htseq-count ../RSEM/Pk24.genome.bam ../Day4/Genome/PhyKer_genomic.gtf -f bam -m union >htSeq_count_union
 
 
-[htseq vs featureCount] (http://bioinformatics.cvr.ac.uk/blog/featurecounts-or-htseq-count/)
-
+```
+[htseq vs featureCount](http://bioinformatics.cvr.ac.uk/blog/featurecounts-or-htseq-count/)
 ## Exercise
 Compare htseq and featureCount results
 Hint: Take read count >1 and extract the genes and gene counts
