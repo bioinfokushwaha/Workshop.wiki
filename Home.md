@@ -1,5 +1,6 @@
 <p align="center">
-<h2>Welcome to Transcriptomics Workshop,MNNIT Allahabad<b> 
+<h2>Welcome to Transcriptomics Workshop,MNNIT Allahabad, Inida 17 December-23 December 2018)  <br>
+         
 </p>
 <br>
 <br>
