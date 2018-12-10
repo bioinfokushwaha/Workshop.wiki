@@ -1,5 +1,5 @@
 <p align="center">
-<h1>Welcome to Transcriptomics Workshop,MNNIT Allahabad,Inida<b> 
+<h2>Welcome to Transcriptomics Workshop,MNNIT Allahabad<b> 
 </p>
 <br>
 <br>
