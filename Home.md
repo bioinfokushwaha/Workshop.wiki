@@ -5,7 +5,6 @@
 <br>
 <br>
 
-[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/Home.png]]
-
+[[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/Schedule.jpg]]
 
 
