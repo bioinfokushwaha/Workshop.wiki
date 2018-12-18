@@ -8,3 +8,7 @@
 [[https://github.com/bioinfokushwaha/Workshop/blob/master/Image/Schedule.jpg]]
 
 
+###
+**Sandeep kushwaha, Department of Plant Breeding, Swedish University of Agricultural Sciences, Sweden**
+
+
